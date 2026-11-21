@@ -26,6 +26,8 @@
   input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--txt);background:#0d0d10;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;outline:none}
   input:focus,select:focus,textarea:focus{border-color:var(--yel)}
   input.bad,select.bad{border-color:var(--red)}
+  input.good{border-color:var(--grn)}
+  .note.ok{color:var(--grn)}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
   .row label,.row3 label{margin-top:14px}
@@ -155,6 +157,7 @@
       <input id="serie" type="text" maxlength="24" placeholder="Ej. 26871/DXAN2F5SU01234" autocapitalize="characters" autocomplete="off" spellcheck="false">
       <label for="serie2">Repite el número de serie</label>
       <input id="serie2" type="text" maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false">
+      <p class="note" id="serieNote"></p>
       <label class="check"><input type="checkbox" id="foto"> Enviaré por WhatsApp una foto de la etiqueta del serial o de la factura para verificar antes de grabar.</label>
     </section>
 
@@ -286,6 +289,14 @@
     ps.textContent = s || "-";
     if (s.length > 20) { ps.setAttribute("textLength", 55.6); ps.setAttribute("lengthAdjust","spacingAndGlyphs"); }
     else ps.removeAttribute("textLength");
+    // live serial match check
+    const s2 = clean($("serie2").value).toUpperCase(), sn = $("serieNote"), in2 = $("serie2");
+    in2.classList.remove("bad","good"); sn.className = "note"; sn.textContent = "";
+    if (s2) {
+      if (s2 === s) { in2.classList.add("good"); sn.classList.add("ok"); sn.textContent = "✓ Los números de serie coinciden."; }
+      else if (s.startsWith(s2)) { sn.textContent = "Sigue escribiendo…"; }
+      else { in2.classList.add("bad"); sn.classList.add("warn"); sn.textContent = "✗ No coincide con el primero. Revisa letra por letra."; }
+    }
     $("pv-anio").textContent = $("anio").value || "-";
     $("pv-pot").textContent = $("pot").value ? $("pot").value + "W" : "-";
     boxes(cl);
