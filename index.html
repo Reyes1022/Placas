@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pide tu placa Ley 2486</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#111113;--card:#1b1b1f;--line:#2c2c33;--yel:#ffd400;--txt:#f2f2f4;--mut:#a3a3ad;--grn:#25d366;--red:#ff6b5b}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--ink);color:var(--txt);font-family:Montserrat,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 16px 60px}
+  header h1{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:44px;line-height:1;margin:6px 0 6px;letter-spacing:.5px}
+  header h1 span{color:var(--yel)}
+  header p{margin:0 0 4px;color:var(--mut);font-size:15px;line-height:1.45}
+  .badge{display:inline-block;background:var(--yel);color:var(--ink);font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;letter-spacing:.4px}
+  .plate-wrap{position:sticky;top:0;z-index:5;background:linear-gradient(var(--ink) 85%,transparent);padding:14px 0 18px;margin:0 -2px}
+  .plate-wrap small{display:block;text-align:center;color:var(--mut);font-size:12px;margin-top:6px}
+  svg.plate{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+  section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:14px 0}
+  section h2{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;color:var(--yel);margin:0 0 14px;font-weight:800}
+  label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  .help{display:block;font-weight:500;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.4}
+  input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--txt);background:#0d0d10;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;outline:none}
+  input:focus,select:focus,textarea:focus{border-color:var(--yel)}
+  input.bad,select.bad{border-color:var(--red)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .row label,.row3 label{margin-top:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips input{position:absolute;opacity:0;pointer-events:none}
+  .chips label{margin:0;font-weight:600;font-size:14.5px;padding:11px 14px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;background:#0d0d10}
+  .chips input:checked+label{background:var(--yel);color:var(--ink);border-color:var(--yel)}
+  .chips input:focus-visible+label{outline:2px solid var(--yel);outline-offset:2px}
+  .unit{position:relative}
+  .unit input{padding-right:52px}
+  .unit b{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:14px;font-weight:700}
+  .clase{display:flex;gap:12px;align-items:center;background:#0d0d10;border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:16px}
+  .clase .k{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+  .clase .v{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.5px}
+  .clase.ok .v{color:var(--yel)}
+  .clase.warn{border-color:var(--red)}
+  .clase.warn .v{color:var(--red)}
+  .note{font-size:13px;line-height:1.45;color:var(--mut);margin:8px 0 0}
+  .note.warn{color:var(--red)}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14.5px;margin-top:14px;line-height:1.4}
+  .check input{width:22px;height:22px;accent-color:var(--yel);flex:none;margin-top:1px}
+  .total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
+  .total .t{font-family:Anton,Impact,sans-serif;font-size:40px;color:var(--yel)}
+  .lines{font-size:14px;color:var(--mut);line-height:1.7}
+  .lines div{display:flex;justify-content:space-between}
+  button,.btn{display:block;width:100%;text-align:center;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:14px;padding:17px;cursor:pointer;text-decoration:none}
+  .primary{background:var(--yel);color:var(--ink);margin-top:18px}
+  .wa{background:var(--grn);color:#fff;margin-top:12px}
+  .ghost{background:transparent;color:var(--txt);border:1.5px solid var(--line);margin-top:10px}
+  .errors{background:rgba(255,107,91,.1);border:1px solid var(--red);color:#ffc9c2;border-radius:12px;padding:12px 14px;font-size:14px;margin-top:14px;display:none}
+  .errors ul{margin:6px 0 0;padding-left:18px}
+  #done{display:none}
+  #done pre{white-space:pre-wrap;background:#0d0d10;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px;line-height:1.5;color:var(--txt);max-height:320px;overflow:auto}
+  .step{display:flex;gap:12px;margin:12px 0;font-size:14.5px;line-height:1.45}
+  .step b.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;font-weight:800}
+  footer{color:var(--mut);font-size:12px;text-align:center;margin-top:28px;line-height:1.6}
+  .hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">OBLIGATORIA DESDE EL 1 DE ENERO DE 2027</span>
+    <h1>PIDE TU PLACA<br><span>LEY 2486</span></h1>
+    <p>Lámina de identificación para patinetas, bicicletas y vehículos eléctricos livianos. Grabada en láser con los datos de tu vehículo, con remaches incluidos.</p>
+  </header>
+
+  <div class="plate-wrap">
+    <svg class="plate" viewBox="0 0 104 30" xmlns="http://www.w3.org/2000/svg" aria-label="Vista previa de tu placa">
+      <rect x="0" y="0" width="104" height="30" rx="1.6" fill="#1c1c1e"/>
+      <g fill="none" stroke="#cfd2d6" stroke-width=".3">
+        <circle cx="5" cy="15" r="2.3"/><circle cx="99" cy="15" r="2.3"/>
+      </g>
+      <circle cx="5" cy="15" r="1.2" fill="#0a0a0a"/><circle cx="99" cy="15" r="1.2" fill="#0a0a0a"/>
+      <g font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#cfd2d6">
+        <text x="10" y="7.3" font-size="5">LEY 2486</text>
+        <text x="40" y="6.6" font-size="2.3">Velocidad máxima de construcción:</text>
+        <text id="pv-vmax" x="88" y="7.1" font-size="3.6" text-anchor="end">--</text>
+        <text x="89" y="6.6" font-size="2.3">km/h</text>
+        <text x="12" y="13.7" font-size="2.3">NÚMERO DE SERIE:</text>
+        <rect x="35" y="10.2" width="58" height="5.2" fill="none" stroke="#cfd2d6" stroke-width=".25"/>
+        <text id="pv-serie" x="36.2" y="14.2" font-size="3.6" textLength="0">-</text>
+        <text x="12" y="19.9" font-size="2.3">AÑO DE FAB.:</text>
+        <rect x="29" y="16.4" width="13" height="5" fill="none" stroke="#cfd2d6" stroke-width=".25"/>
+        <text id="pv-anio" x="35.5" y="20.3" font-size="3.6" text-anchor="middle">-</text>
+        <text x="49" y="19.9" font-size="2.3">POTENCIA NOMINAL:</text>
+        <rect x="75" y="16.4" width="15" height="5" fill="none" stroke="#cfd2d6" stroke-width=".25"/>
+        <text id="pv-pot" x="82.5" y="20.3" font-size="3.6" text-anchor="middle">-</text>
+        <g id="pv-boxes"></g>
+      </g>
+    </svg>
+    <small>Así se verá tu placa · 104 × 30 mm · aluminio negro mate</small>
+  </div>
+
+  <form id="f" novalidate>
+    <section>
+      <h2>1 · Tu vehículo</h2>
+      <label>¿Qué tipo de vehículo es?</label>
+      <div class="chips" id="tipo">
+        <input type="radio" name="tipo" id="t1" value="Patineta"><label for="t1">Patineta / scooter</label>
+        <input type="radio" name="tipo" id="t2" value="Bicicleta"><label for="t2">Bicicleta con pedales</label>
+        <input type="radio" name="tipo" id="t3" value="Moto"><label for="t3">Tipo moto con sillín</label>
+        <input type="radio" name="tipo" id="t4" value="Monociclo"><label for="t4">Monociclo</label>
+      </div>
+
+      <div id="accWrap" class="hidden">
+        <label>¿Avanza con acelerador sin pedalear?
+          <span class="help">Si tiene acelerador en el manubrio y anda sin pedalear, marca Sí.</span></label>
+        <div class="chips">
+          <input type="radio" name="acel" id="a1" value="No"><label for="a1">No, solo ayuda al pedalear</label>
+          <input type="radio" name="acel" id="a2" value="Si"><label for="a2">Sí, tiene acelerador</label>
+        </div>
+      </div>
+
+      <div id="autoWrap" class="hidden">
+        <label>¿Tiene autoequilibrio?
+          <span class="help">Se mantiene derecho solo, como un monociclo o un hoverboard.</span></label>
+        <div class="chips">
+          <input type="radio" name="auto" id="e1" value="No" checked><label for="e1">No</label>
+          <input type="radio" name="auto" id="e2" value="Si"><label for="e2">Sí</label>
+        </div>
+      </div>
+
+      <div class="row3">
+        <div><label for="vmax">Velocidad máx.</label><div class="unit"><input id="vmax" type="number" inputmode="numeric" min="1" max="99" placeholder="25"><b>km/h</b></div></div>
+        <div><label for="pot">Potencia</label><div class="unit"><input id="pot" type="number" inputmode="numeric" min="1" max="9999" placeholder="350"><b>W</b></div></div>
+        <div><label for="peso">Peso</label><div class="unit"><input id="peso" type="number" inputmode="decimal" min="1" max="200" step="0.1" placeholder="17"><b>kg</b></div></div>
+      </div>
+      <p class="note">Estos datos están en el manual, en la caja, en la factura o en la etiqueta debajo de la plataforma. Escribe lo que diga el fabricante, no lo que creas que alcanza.</p>
+
+      <div class="clase" id="claseBox">
+        <div><div class="k">Clase según el Anexo 80</div><div class="v" id="claseTxt">—</div></div>
+      </div>
+      <p class="note" id="claseNote">Llena tipo, velocidad y potencia, y la clase se calcula sola.</p>
+    </section>
+
+    <section>
+      <h2>2 · Datos para grabar</h2>
+      <div class="row">
+        <div><label for="marca">Marca</label><input id="marca" type="text" maxlength="12" placeholder="Xiaomi" autocapitalize="words"></div>
+        <div><label for="modelo">Modelo</label><input id="modelo" type="text" maxlength="12" placeholder="Pro 4"></div>
+      </div>
+      <label for="anio">Año de fabricación</label>
+      <select id="anio"><option value="">Selecciona…</option></select>
+      <label for="serie">Número de serie
+        <span class="help">Cópialo exacto, letra por letra. Suele estar en una etiqueta en la plataforma, el tubo del asiento o el chasís.</span></label>
+      <input id="serie" type="text" maxlength="24" placeholder="Ej. 26871/DXAN2F5SU01234" autocapitalize="characters" autocomplete="off" spellcheck="false">
+      <label for="serie2">Repite el número de serie</label>
+      <input id="serie2" type="text" maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false">
+      <label class="check"><input type="checkbox" id="foto"> Enviaré por WhatsApp una foto de la etiqueta del serial o de la factura para verificar antes de grabar.</label>
+    </section>
+
+    <section>
+      <h2>3 · Tus datos y entrega</h2>
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" type="text" autocomplete="name" placeholder="Nombre y apellido">
+      <div class="row">
+        <div><label for="cel">Celular</label><input id="cel" type="tel" inputmode="numeric" maxlength="10" placeholder="3001234567" autocomplete="tel-national"></div>
+        <div><label for="ciudad">Ciudad</label><input id="ciudad" type="text" placeholder="Bogotá" value=""></div>
+      </div>
+      <label>¿Cómo la recibes?</label>
+      <div class="chips">
+        <input type="radio" name="entrega" id="d1" value="Recoger en Bogotá" checked><label for="d1">Recojo en Bogotá</label>
+        <input type="radio" name="entrega" id="d2" value="Envío"><label for="d2">Envío a domicilio</label>
+      </div>
+      <div id="dirWrap" class="hidden">
+        <label for="dir">Dirección de envío</label>
+        <input id="dir" type="text" placeholder="Calle, número, barrio, apto">
+        <p class="note">El envío se cobra aparte según la ciudad. Te confirmamos el valor por WhatsApp.</p>
+      </div>
+      <label class="check"><input type="checkbox" id="inst"> Quiero que me la instalen con remaches (+ $10.000, en Bogotá)</label>
+      <label for="codigo">Código de referido (opcional)</label>
+      <input id="codigo" type="text" placeholder="Si te refirió una tienda" autocapitalize="characters">
+      <p class="note" id="codNote"></p>
+
+      <div class="lines" id="lines"></div>
+      <div class="total"><span style="font-weight:700">Total</span><span class="t" id="total">$35.000</span></div>
+    </section>
+
+    <div class="errors" id="errors"></div>
+    <button type="submit" class="primary">Revisar mi pedido</button>
+  </form>
+
+  <section id="done">
+    <h2>Último paso: envíalo por WhatsApp</h2>
+    <div class="step"><b class="n">1</b><span>Toca el botón verde. Se abre WhatsApp con tu pedido ya escrito: solo dale enviar.</span></div>
+    <div class="step"><b class="n">2</b><span>En el mismo chat, manda la foto de la etiqueta del serial o de la factura.</span></div>
+    <div class="step"><b class="n">3</b><span>Te confirmamos los datos y el pago antes de grabar.</span></div>
+    <a id="waBtn" class="btn wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <button type="button" class="ghost" id="copyBtn">Copiar pedido</button>
+    <p class="note">Si WhatsApp no abre, copia el pedido y envíalo al <b style="color:var(--txt)">311 500 7275</b>.</p>
+    <pre id="msg"></pre>
+    <button type="button" class="ghost" id="editBtn">Corregir datos</button>
+  </section>
+
+  <footer>Lámina en el formato del Anexo 81 de la Resolución 20263040030675 de 2026 (Ministerio de Transporte).<br>WhatsApp 311 500 7275</footer>
+</div>
+
+<script>
+(function(){
+  const WA = "573115007275";
+  const PRICE = 35000, PRICE_REF = 30000, INSTALL = 10000;
+  const CODES = ["SCOOTERS","SCOOTERSCO","SCOOTERS CO"];
+  const $ = id => document.getElementById(id);
+  const val = name => (document.querySelector('input[name="'+name+'"]:checked')||{}).value || "";
+  const money = n => "$" + n.toLocaleString("es-CO").replace(/,/g,".");
+
+  // years
+  const yNow = 2026;
+  for (let y = yNow + 1; y >= 2012; y--) { const o = document.createElement("option"); o.value = o.textContent = y; $("anio").appendChild(o); }
+
+  function clase(){
+    const t = val("tipo"), v = parseFloat($("vmax").value), p = parseFloat($("pot").value);
+    const acel = val("acel"), auto = val("auto") === "Si";
+    if (!t || isNaN(v)) return {c:"", msg:"Llena tipo, velocidad y potencia, y la clase se calcula sola."};
+    const potMax = auto ? 2500 : 1000;
+    if (v > 40) return {c:"REVISAR", warn:true, msg:"Más de 40 km/h: este vehículo no entra como VELMPU y probablemente necesita matrícula y placa del RUNT. Escríbenos antes de pedir."};
+    if (v < 6) return {c:"REVISAR", warn:true, msg:"Menos de 6 km/h no está en las clases de VELMPU. Revisa el dato o escríbenos."};
+    if (!isNaN(p) && p > potMax) return {c:"REVISAR", warn:true, msg:"La potencia supera " + potMax + " W, el máximo para esta categoría. Revisa el dato o escríbenos."};
+    if (t === "Monociclo") {
+      if (v <= 25) return {c:"MONOCICLO", plate:"MONOCICLO", msg:"Monociclo de propulsión eléctrica: de 6 a 25 km/h."};
+      return {c:"REVISAR", warn:true, msg:"Un monociclo eléctrico debe estar entre 6 y 25 km/h. Revisa el dato o escríbenos."};
+    }
+    if (t === "Bicicleta" && !acel) return {c:"", msg:"Cuéntanos si tu bicicleta tiene acelerador."};
+    if (t === "Bicicleta" && acel === "No") {
+      if (v <= 25) return {c:"BICICLETA ELÉCTRICA", plate:"BICI ELÉC.", msg:"Bicicleta eléctrica: el motor solo ayuda al pedalear y se corta a los 25 km/h."};
+      return {c:"REVISAR", warn:true, msg:"Una bicicleta de pedaleo asistido debe cortar la ayuda a los 25 km/h. Revisa el dato o escríbenos."};
+    }
+    if (v <= 25) return {c:"VMP (A)", plate:"VMP (A)", msg:"Vehículo de movilidad personal (A): de 6 a 25 km/h."};
+    return {c:"VMP (B)", plate:"VMP (B)", msg:"Vehículo de movilidad personal (B): más de 25 y hasta 40 km/h."};
+  }
+
+  const clean = s => (s||"").replace(/[,;"\n\r]/g," ").replace(/\s+/g," ").trim();
+  const serial = () => clean($("serie").value).toUpperCase();
+
+  function boxes(cl){
+    const vals = [
+      [clean($("marca").value)||"-","MARCA"],
+      [clean($("modelo").value)||"-","MODELO"],
+      [$("peso").value ? clean($("peso").value).replace(".",",")+" kg" : "-","PESO"],
+      ["VELMPU","CATEGORÍA"],
+      [cl.plate || (cl.c==="REVISAR"?"?":"-"),"CLASE"]
+    ];
+    const g = $("pv-boxes"); g.innerHTML = "";
+    const x0 = 8, bw = 16.4, gap = 1.6, ns = "http://www.w3.org/2000/svg";
+    vals.forEach(([v,l],i)=>{
+      const x = x0 + i*(bw+gap);
+      const r = document.createElementNS(ns,"rect");
+      r.setAttribute("x",x); r.setAttribute("y",22.6); r.setAttribute("width",bw); r.setAttribute("height",4.4);
+      r.setAttribute("fill","none"); r.setAttribute("stroke","#cfd2d6"); r.setAttribute("stroke-width",".25"); g.appendChild(r);
+      const t = document.createElementNS(ns,"text");
+      t.setAttribute("x",x+bw/2); t.setAttribute("y",26.0); t.setAttribute("font-size","3"); t.setAttribute("text-anchor","middle");
+      t.textContent = v; g.appendChild(t);
+      if (v.length > 8) { t.setAttribute("textLength", bw-1); t.setAttribute("lengthAdjust","spacingAndGlyphs"); }
+      const s = document.createElementNS(ns,"text");
+      s.setAttribute("x",x+bw/2); s.setAttribute("y",28.9); s.setAttribute("font-size","1.4"); s.setAttribute("text-anchor","middle"); s.setAttribute("font-weight","400");
+      s.textContent = l; g.appendChild(s);
+    });
+  }
+
+  function update(){
+    const t = val("tipo");
+    $("accWrap").classList.toggle("hidden", t !== "Bicicleta");
+    $("autoWrap").classList.toggle("hidden", !(t === "Monociclo" || t === "Patineta"));
+    $("dirWrap").classList.toggle("hidden", val("entrega") !== "Envío");
+
+    const cl = clase();
+    const box = $("claseBox");
+    box.classList.toggle("ok", !!cl.c && !cl.warn);
+    box.classList.toggle("warn", !!cl.warn);
+    $("claseTxt").textContent = cl.c || "—";
+    $("claseNote").textContent = cl.msg;
+    $("claseNote").classList.toggle("warn", !!cl.warn);
+
+    // plate preview
+    $("pv-vmax").textContent = $("vmax").value || "--";
+    const s = serial(); const ps = $("pv-serie");
+    ps.textContent = s || "-";
+    if (s.length > 20) { ps.setAttribute("textLength", 55.6); ps.setAttribute("lengthAdjust","spacingAndGlyphs"); }
+    else ps.removeAttribute("textLength");
+    $("pv-anio").textContent = $("anio").value || "-";
+    $("pv-pot").textContent = $("pot").value ? $("pot").value + "W" : "-";
+    boxes(cl);
+
+    // price
+    const code = clean($("codigo").value).toUpperCase();
+    const ref = CODES.includes(code);
+    $("codNote").textContent = code ? (ref ? "Código válido: precio de referido aplicado." : "Ese código no lo reconocemos. Igual lo revisamos por WhatsApp.") : "";
+    const base = ref ? PRICE_REF : PRICE;
+    const inst = $("inst").checked ? INSTALL : 0;
+    let html = "<div><span>Placa con remaches" + (ref ? " (referido)" : "") + "</span><span>" + money(base) + "</span></div>";
+    if (inst) html += "<div><span>Instalación</span><span>" + money(inst) + "</span></div>";
+    if (val("entrega") === "Envío") html += "<div><span>Envío</span><span>Se confirma</span></div>";
+    $("lines").innerHTML = html;
+    $("total").textContent = money(base + inst) + (val("entrega") === "Envío" ? " + envío" : "");
+    $("total").style.fontSize = val("entrega") === "Envío" ? "30px" : "";
+    return {cl, ref, base, inst, code};
+  }
+
+  function validate(){
+    const e = []; const mark = (id, bad) => $(id).classList.toggle("bad", !!bad);
+    if (!val("tipo")) e.push("Elige el tipo de vehículo.");
+    if (val("tipo") === "Bicicleta" && !val("acel")) e.push("Dinos si la bicicleta tiene acelerador.");
+    const v = $("vmax").value, p = $("pot").value, w = $("peso").value;
+    mark("vmax",!v); mark("pot",!p); mark("peso",!w);
+    if (!v) e.push("Falta la velocidad máxima."); if (!p) e.push("Falta la potencia."); if (!w) e.push("Falta el peso.");
+    mark("marca",!clean($("marca").value)); if (!clean($("marca").value)) e.push("Falta la marca.");
+    mark("modelo",!clean($("modelo").value)); if (!clean($("modelo").value)) e.push("Falta el modelo.");
+    mark("anio",!$("anio").value); if (!$("anio").value) e.push("Elige el año de fabricación.");
+    const s1 = serial(), s2 = clean($("serie2").value).toUpperCase();
+    mark("serie", s1.length < 4); mark("serie2", s1 !== s2);
+    if (s1.length < 4) e.push("Escribe el número de serie completo.");
+    else if (s1 !== s2) e.push("Los dos números de serie no coinciden.");
+    if (!$("foto").checked) e.push("Confirma que enviarás la foto del serial o la factura.");
+    mark("nombre",!clean($("nombre").value)); if (!clean($("nombre").value)) e.push("Escribe tu nombre.");
+    const cel = $("cel").value.replace(/\D/g,"");
+    mark("cel", !/^3\d{9}$/.test(cel)); if (!/^3\d{9}$/.test(cel)) e.push("El celular debe tener 10 dígitos y empezar por 3.");
+    mark("ciudad",!clean($("ciudad").value)); if (!clean($("ciudad").value)) e.push("Escribe tu ciudad.");
+    if (val("entrega") === "Envío") { mark("dir",!clean($("dir").value)); if (!clean($("dir").value)) e.push("Escribe la dirección de envío."); }
+    return e;
+  }
+
+  function buildMsg(st){
+    const cl = st.cl;
+    const vmax = clean($("vmax").value), serie = serial(), anio = $("anio").value, pot = clean($("pot").value);
+    const marca = clean($("marca").value), modelo = clean($("modelo").value), peso = clean($("peso").value);
+    const claseCsv = cl.plate || "REVISAR";
+    const csv = [vmax, serie, anio, pot+"W", marca, modelo, peso+" kg", "VELMPU", claseCsv].join(",");
+    const lines = [
+      "*PEDIDO PLACA LEY 2486*",
+      "",
+      "*Vehículo:* " + val("tipo") + (val("tipo")==="Bicicleta" ? " (acelerador: " + val("acel") + ")" : "") + (val("auto")==="Si" && !$("autoWrap").classList.contains("hidden") ? " · autoequilibrio" : ""),
+      "*Marca / modelo:* " + marca + " " + modelo,
+      "*Serie:* " + serie,
+      "*Año:* " + anio,
+      "*Vel. máx:* " + vmax + " km/h · *Potencia:* " + pot + " W · *Peso:* " + peso + " kg",
+      "*Categoría / clase:* VELMPU / " + (cl.c || "REVISAR"),
+      "",
+      "*Cliente:* " + clean($("nombre").value),
+      "*Celular:* " + $("cel").value.replace(/\D/g,""),
+      "*Ciudad:* " + clean($("ciudad").value),
+      "*Entrega:* " + val("entrega") + (val("entrega")==="Envío" ? " — " + clean($("dir").value) : ""),
+      "*Instalación:* " + ($("inst").checked ? "Sí" : "No"),
+      st.code ? "*Código:* " + st.code : "",
+      "*Total:* " + money(st.base + st.inst) + (val("entrega")==="Envío" ? " + envío" : ""),
+      "",
+      "CSV: " + csv,
+      "",
+      "Ahora envío la foto del serial o la factura."
+    ].filter((l,i,a)=> !(l==="" && a[i-1]==="") && l!==null);
+    return lines.filter(l => l !== "" || true).join("\n").replace(/\n{3,}/g,"\n\n");
+  }
+
+  document.addEventListener("input", update);
+  document.addEventListener("change", update);
+
+  $("f").addEventListener("submit", ev => {
+    ev.preventDefault();
+    const st = update();
+    const errs = validate();
+    const box = $("errors");
+    if (errs.length) {
+      box.innerHTML = "<b>Revisa esto:</b><ul>" + errs.map(e=>"<li>"+e+"</li>").join("") + "</ul>";
+      box.style.display = "block"; box.scrollIntoView({behavior:"smooth", block:"center"}); return;
+    }
+    box.style.display = "none";
+    const msg = buildMsg(st);
+    $("msg").textContent = msg;
+    $("waBtn").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    $("f").style.display = "none";
+    $("done").style.display = "block";
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  $("editBtn").addEventListener("click", () => { $("done").style.display = "none"; $("f").style.display = "block"; });
+  $("copyBtn").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("msg").textContent); $("copyBtn").textContent = "¡Copiado!"; }
+    catch(e) {
+      const r = document.createRange(); r.selectNodeContents($("msg")); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      $("copyBtn").textContent = "Texto seleccionado: cópialo";
+    }
+    setTimeout(()=> $("copyBtn").textContent = "Copiar pedido", 2500);
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>
