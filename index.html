@@ -72,7 +72,7 @@
   <header>
     <span class="badge">OBLIGATORIA DESDE EL 1 DE ENERO DE 2027</span>
     <h1>PIDE TU PLACA<br><span>LEY 2486</span></h1>
-    <p>Lámina de identificación para patinetas, bicicletas y vehículos eléctricos livianos. Grabada en láser con los datos de tu vehículo, con remaches incluidos.</p>
+    <p>Lámina de identificación para patinetas, bicicletas y vehículos eléctricos livianos. Grabada en láser con los datos de tu vehículo.</p>
   </header>
 
   <div class="plate-wrap">
@@ -111,6 +111,13 @@
         <input type="radio" name="tipo" id="t2" value="Bicicleta"><label for="t2">Bicicleta con pedales</label>
         <input type="radio" name="tipo" id="t3" value="Moto"><label for="t3">Tipo moto con sillín</label>
         <input type="radio" name="tipo" id="t4" value="Monociclo"><label for="t4">Monociclo</label>
+      </div>
+
+      <label>¿Para cuántas personas es?
+        <span class="help">Cuenta los puestos o sillines, incluido el del conductor.</span></label>
+      <div class="chips">
+        <input type="radio" name="plazas" id="p1" value="1" checked><label for="p1">Solo 1 persona</label>
+        <input type="radio" name="plazas" id="p2" value="2"><label for="p2">2 o más personas</label>
       </div>
 
       <div id="accWrap" class="hidden">
@@ -181,7 +188,7 @@
       </div>
       <label class="check"><input type="checkbox" id="inst"> Quiero que me la instalen con remaches (+ $10.000, en Bogotá)</label>
       <label for="codigo">Código de referido (opcional)</label>
-      <input id="codigo" type="text" placeholder="Si te refirió una tienda" autocapitalize="characters">
+      <input id="codigo" type="text" placeholder="Si tienes un código, escríbelo aquí" autocapitalize="characters">
       <p class="note" id="codNote"></p>
 
       <div class="lines" id="lines"></div>
@@ -210,8 +217,14 @@
 <script>
 (function(){
   const WA = "573115007275";
-  const PRICE = 35000, PRICE_REF = 30000, INSTALL = 10000;
-  const CODES = ["SCOOTERS","SCOOTERSCO","SCOOTERS CO"];
+  const PRICE = 35000, INSTALL = 10000;
+  // Códigos de promoción: clave sin espacios en MAYÚSCULAS → [precio, nombre]
+  const CODES = {
+    "SCOOTERS":[25000,"Scooters Co"], "SCOOTERSCO":[25000,"Scooters Co"],
+    "DESTEC":[30000,"Destec"],
+    "CITYBIKE":[20000,"City Bike"],
+    "EMP18X":[18000,"Empresa"]
+  };
   const $ = id => document.getElementById(id);
   const val = name => (document.querySelector('input[name="'+name+'"]:checked')||{}).value || "";
   const money = n => "$" + n.toLocaleString("es-CO").replace(/,/g,".");
@@ -225,6 +238,7 @@
     const acel = val("acel"), auto = val("auto") === "Si";
     if (!t || isNaN(v)) return {c:"", msg:"Llena tipo, velocidad y potencia, y la clase se calcula sola."};
     const potMax = auto ? 2500 : 1000;
+    if (val("plazas") === "2") return {c:"REVISAR", warn:true, msg:"Los VELMPU son de una sola plaza (uso individual). Un vehículo para 2 personas no entra en esta categoría y no lleva esta lámina. Escríbenos antes de pedir."};
     if (v > 40) return {c:"REVISAR", warn:true, msg:"Más de 40 km/h: este vehículo no entra como VELMPU y probablemente necesita matrícula y placa del RUNT. Escríbenos antes de pedir."};
     if (v < 6) return {c:"REVISAR", warn:true, msg:"Menos de 6 km/h no está en las clases de VELMPU. Revisa el dato o escríbenos."};
     if (!isNaN(p) && p > potMax) return {c:"REVISAR", warn:true, msg:"La potencia supera " + potMax + " W, el máximo para esta categoría. Revisa el dato o escríbenos."};
@@ -303,11 +317,12 @@
 
     // price
     const code = clean($("codigo").value).toUpperCase();
-    const ref = CODES.includes(code);
-    $("codNote").textContent = code ? (ref ? "Código válido: precio de referido aplicado." : "Ese código no lo reconocemos. Igual lo revisamos por WhatsApp.") : "";
-    const base = ref ? PRICE_REF : PRICE;
+    const promo = CODES[code.replace(/\s+/g,"")];
+    const ref = !!promo;
+    $("codNote").textContent = code ? (ref ? "Código " + promo[1] + " aplicado." : "Ese código no lo reconocemos. Igual lo revisamos por WhatsApp.") : "";
+    const base = ref ? promo[0] : PRICE;
     const inst = $("inst").checked ? INSTALL : 0;
-    let html = "<div><span>Placa con remaches" + (ref ? " (referido)" : "") + "</span><span>" + money(base) + "</span></div>";
+    let html = "<div><span>Placa" + (ref ? " (código " + promo[1] + ")" : "") + "</span><span>" + money(base) + "</span></div>";
     if (inst) html += "<div><span>Instalación</span><span>" + money(inst) + "</span></div>";
     if (val("entrega") === "Envío") html += "<div><span>Envío</span><span>Se confirma</span></div>";
     $("lines").innerHTML = html;
