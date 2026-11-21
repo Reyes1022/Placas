@@ -158,7 +158,7 @@
       <label for="serie2">Repite el número de serie</label>
       <input id="serie2" type="text" maxlength="24" autocapitalize="characters" autocomplete="off" spellcheck="false">
       <p class="note" id="serieNote"></p>
-      <label class="check"><input type="checkbox" id="foto"> Enviaré por WhatsApp una foto de la etiqueta del serial o de la factura para verificar antes de grabar.</label>
+      <label class="check"><input type="checkbox" id="foto"> Confirmo que los datos están bien escritos. La placa se graba exactamente como los ingresé.</label>
     </section>
 
     <section>
@@ -195,7 +195,7 @@
   <section id="done">
     <h2>Último paso: envíalo por WhatsApp</h2>
     <div class="step"><b class="n">1</b><span>Toca el botón verde. Se abre WhatsApp con tu pedido ya escrito: solo dale enviar.</span></div>
-    <div class="step"><b class="n">2</b><span>En el mismo chat, manda la foto de la etiqueta del serial o de la factura.</span></div>
+    <div class="step"><b class="n">2</b><span>Si tienes dudas con algún dato, puedes mandar una foto de la etiqueta en el mismo chat (opcional).</span></div>
     <div class="step"><b class="n">3</b><span>Te confirmamos los datos y el pago antes de grabar.</span></div>
     <a id="waBtn" class="btn wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
     <button type="button" class="ghost" id="copyBtn">Copiar pedido</button>
@@ -330,7 +330,7 @@
     mark("serie", s1.length < 4); mark("serie2", s1 !== s2);
     if (s1.length < 4) e.push("Escribe el número de serie completo.");
     else if (s1 !== s2) e.push("Los dos números de serie no coinciden.");
-    if (!$("foto").checked) e.push("Confirma que enviarás la foto del serial o la factura.");
+    if (!$("foto").checked) e.push("Confirma que revisaste tus datos.");
     mark("nombre",!clean($("nombre").value)); if (!clean($("nombre").value)) e.push("Escribe tu nombre.");
     const cel = $("cel").value.replace(/\D/g,"");
     mark("cel", !/^3\d{9}$/.test(cel)); if (!/^3\d{9}$/.test(cel)) e.push("El celular debe tener 10 dígitos y empezar por 3.");
@@ -365,7 +365,7 @@
       "",
       "CSV: " + csv,
       "",
-      "Ahora envío la foto del serial o la factura."
+      "Confirmo que los datos están correctos."
     ].filter((l,i,a)=> !(l==="" && a[i-1]==="") && l!==null);
     return lines.filter(l => l !== "" || true).join("\n").replace(/\n{3,}/g,"\n\n");
   }
