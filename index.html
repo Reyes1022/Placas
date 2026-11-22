@@ -65,6 +65,13 @@
   .step b.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;font-weight:800}
   footer{color:var(--mut);font-size:12px;text-align:center;margin-top:28px;line-height:1.6}
   .hidden{display:none!important}
+  details.norma{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#0d0d10}
+  details.norma summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--yel)}
+  details.norma table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+  details.norma th,details.norma td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--line)}
+  details.norma th{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.6px}
+  details.norma td span{color:var(--mut);font-size:11.5px;font-weight:500;display:block}
+  details.norma tr.cat td{color:var(--yel);font-weight:800;font-size:12px;padding-top:14px;border-bottom:1px solid var(--yel)}
 </style>
 </head>
 <body>
@@ -111,6 +118,7 @@
         <input type="radio" name="tipo" id="t2" value="Bicicleta"><label for="t2">Bicicleta con pedales</label>
         <input type="radio" name="tipo" id="t3" value="Moto"><label for="t3">Tipo moto con sillín</label>
         <input type="radio" name="tipo" id="t4" value="Monociclo"><label for="t4">Monociclo</label>
+        <input type="radio" name="tipo" id="t5" value="Triciclo"><label for="t5">Triciclo / 3 ruedas</label>
       </div>
 
       <label>¿Para cuántas personas es?
@@ -126,6 +134,14 @@
         <div class="chips">
           <input type="radio" name="acel" id="a1" value="No"><label for="a1">No, solo ayuda al pedalear</label>
           <input type="radio" name="acel" id="a2" value="Si"><label for="a2">Sí, tiene acelerador</label>
+        </div>
+      </div>
+
+      <div id="usoWrap" class="hidden">
+        <label>¿Para qué se usa?</label>
+        <div class="chips">
+          <input type="radio" name="uso" id="u1" value="Personas" checked><label for="u1">Llevar personas</label>
+          <input type="radio" name="uso" id="u2" value="Carga"><label for="u2">Llevar carga o mercancía</label>
         </div>
       </div>
 
@@ -146,9 +162,31 @@
       <p class="note">Estos datos están en el manual, en la caja, en la factura o en la etiqueta debajo de la plataforma. Escribe lo que diga el fabricante, no lo que creas que alcanza.</p>
 
       <div class="clase" id="claseBox">
-        <div><div class="k">Clase según el Anexo 80</div><div class="v" id="claseTxt">—</div></div>
+        <div><div class="k">Categoría y clase según el Anexo 80</div><div class="v" id="claseTxt">—</div></div>
       </div>
       <p class="note" id="claseNote">Llena tipo, velocidad y potencia, y la clase se calcula sola.</p>
+
+      <details class="norma">
+        <summary>Ver categorías y clases según la norma</summary>
+        <p class="note">Anexo 80, Resolución 20263040030675 de 2026. La lámina es para los vehículos eléctricos exceptuados por el artículo 15 de la Ley 2486: los que pesan <b>60 kg o menos</b> (con batería) o que <b>no superan 40 km/h</b>.</p>
+        <table>
+          <tr><th>Clase</th><th>Velocidad</th><th>Condiciones</th></tr>
+          <tr class="cat"><td colspan="3">VELMPU · movilidad personal urbana</td></tr>
+          <tr><td><b>Monociclo</b></td><td>6 a 25 km/h</td><td>Una rueda, una plaza. Hasta 1000 W (2500 W con autoequilibrio)</td></tr>
+          <tr><td><b>VMP (A)</b></td><td>6 a 25 km/h</td><td>Una plaza. Hasta 1000 W (2500 W con autoequilibrio)</td></tr>
+          <tr><td><b>VMP (B)</b></td><td>25 a 40 km/h</td><td>Una plaza. Hasta 1000 W (2500 W con autoequilibrio)</td></tr>
+          <tr><td><b>Bicicleta eléctrica</b></td><td>ayuda hasta 25 km/h</td><td>Una plaza, pedales, sin acelerador. Hasta 1000 W</td></tr>
+          <tr class="cat"><td colspan="3">L1e · vehículo de motor de dos ruedas ligero</td></tr>
+          <tr><td><b>L1e-A <span>ciclo de motor</span></b></td><td>ayuda hasta 25 km/h</td><td>Pedaleo asistido. Hasta 1000 W</td></tr>
+          <tr><td><b>L1e-B <span>ciclomotor</span></b></td><td>hasta 45 km/h</td><td>Cualquier otro L1e. Hasta 4000 W</td></tr>
+          <tr class="cat"><td colspan="3">L2e · ciclomotor de tres ruedas</td></tr>
+          <tr><td><b>L2e-P <span>pasajeros</span></b></td><td>hasta 45 km/h</td><td>Hasta 2 plazas, 4000 W y menos de 270 kg</td></tr>
+          <tr><td><b>L2e-U <span>mercancías</span></b></td><td>hasta 45 km/h</td><td>Plataforma de carga, 4000 W y menos de 270 kg</td></tr>
+          <tr class="cat"><td colspan="3">Tricimóvil</td></tr>
+          <tr><td><b>Con pedaleo asistido</b></td><td>ayuda hasta 25 km/h</td><td>Hasta 500 W, menos de 270 kg, máximo 3 personas</td></tr>
+        </table>
+        <p class="note"><b style="color:var(--txt)">No llevan esta lámina:</b> vehículos de más de 60 kg que superan 40 km/h, los de más de 45 km/h o 4000 W (van con matrícula y placa del RUNT) y los que no tienen motor. Si tienes dudas, escríbenos antes de pedir.</p>
+      </details>
     </section>
 
     <section>
@@ -218,12 +256,14 @@
 (function(){
   const WA = "573115007275";
   const PRICE = 35000, INSTALL = 10000;
-  // Códigos de promoción: clave sin espacios en MAYÚSCULAS → [precio, nombre]
+  // Códigos de promoción: clave sin espacios en MAYÚSCULAS → [precio, nombre, activo]
+  // Para desactivar un código, cambia true por false. Para borrarlo, elimina su línea.
   const CODES = {
-    "SCOOTERS":[25000,"Scooters Co"], "SCOOTERSCO":[25000,"Scooters Co"],
-    "DESTEC":[30000,"Destec"],
-    "CITYBIKE":[20000,"City Bike"],
-    "EMP18X":[18000,"Empresa"]
+    "SCOOTERS":   [25000, "Scooters Co", true],
+    "SCOOTERSCO": [25000, "Scooters Co", true],
+    "DESTEC":     [30000, "Destec",      true],
+    "CITYBIKE":   [20000, "City Bike",   true],
+    "EMP18X":     [18000, "Empresa",     true]
   };
   const $ = id => document.getElementById(id);
   const val = name => (document.querySelector('input[name="'+name+'"]:checked')||{}).value || "";
@@ -233,26 +273,38 @@
   const yNow = 2026;
   for (let y = yNow + 1; y >= 2012; y--) { const o = document.createElement("option"); o.value = o.textContent = y; $("anio").appendChild(o); }
 
+  // Clasificación según Anexo 80 (Res. 20263040030675) y exención del art. 15 de la Ley 2486
   function clase(){
-    const t = val("tipo"), v = parseFloat($("vmax").value), p = parseFloat($("pot").value);
-    const acel = val("acel"), auto = val("auto") === "Si";
-    if (!t || isNaN(v)) return {c:"", msg:"Llena tipo, velocidad y potencia, y la clase se calcula sola."};
+    const t = val("tipo"), v = parseFloat($("vmax").value), p = parseFloat($("pot").value), w = parseFloat($("peso").value);
+    const acel = val("acel"), auto = val("auto") === "Si", una = val("plazas") !== "2";
+    if (!t || isNaN(v) || isNaN(p) || isNaN(w)) return {c:"", msg:"Llena tipo, velocidad, potencia y peso, y la categoría y clase se calculan solas."};
+    if ((t === "Bicicleta" || t === "Triciclo") && !acel) return {c:"", msg:"Cuéntanos si tiene acelerador."};
+    const R = m => ({c:"REVISAR", warn:true, msg:m});
+    if (v < 6) return R("Menos de 6 km/h no está en las clases de la norma. Revisa el dato o escríbenos.");
+    if (v > 45 || p > 4000) return R("Más de 45 km/h o más de 4000 W: no es micromovilidad. Necesita matrícula y placa del RUNT, no esta lámina.");
+    if (!(w <= 60 || v <= 40)) return R("Pesa más de 60 kg y supera 40 km/h: no está exceptuado por el artículo 15 de la Ley 2486. Necesita matrícula, no esta lámina.");
+    const VEL = "VELMPU", L1 = "L1e", L2 = "L2e";
+    if (t === "Triciclo") {
+      if (acel === "No" && p <= 500 && v <= 25 && w < 270) return {c:"TRICIMÓVIL", cat:"TRICIMÓVIL", plate:"TRICIMÓVIL", msg:"Tricimóvil con pedaleo asistido: hasta 500 W, la ayuda se corta a los 25 km/h."};
+      if (w < 270) return val("uso") === "Carga"
+        ? {c:"L2e-U", cat:L2, plate:"L2e-U", msg:"Ciclomotor de tres ruedas para mercancías (L2e-U): hasta 45 km/h y 4000 W."}
+        : {c:"L2e-P", cat:L2, plate:"L2e-P", msg:"Ciclomotor de tres ruedas para pasajeros (L2e-P): hasta 45 km/h, 4000 W y 2 plazas."};
+      return R("Un triciclo de 270 kg o más no está en las clases de la norma. Escríbenos.");
+    }
     const potMax = auto ? 2500 : 1000;
-    if (val("plazas") === "2") return {c:"REVISAR", warn:true, msg:"Los VELMPU son de una sola plaza (uso individual). Un vehículo para 2 personas no entra en esta categoría y no lleva esta lámina. Escríbenos antes de pedir."};
-    if (v > 40) return {c:"REVISAR", warn:true, msg:"Más de 40 km/h: este vehículo no entra como VELMPU y probablemente necesita matrícula y placa del RUNT. Escríbenos antes de pedir."};
-    if (v < 6) return {c:"REVISAR", warn:true, msg:"Menos de 6 km/h no está en las clases de VELMPU. Revisa el dato o escríbenos."};
-    if (!isNaN(p) && p > potMax) return {c:"REVISAR", warn:true, msg:"La potencia supera " + potMax + " W, el máximo para esta categoría. Revisa el dato o escríbenos."};
     if (t === "Monociclo") {
-      if (v <= 25) return {c:"MONOCICLO", plate:"MONOCICLO", msg:"Monociclo de propulsión eléctrica: de 6 a 25 km/h."};
-      return {c:"REVISAR", warn:true, msg:"Un monociclo eléctrico debe estar entre 6 y 25 km/h. Revisa el dato o escríbenos."};
+      if (v <= 25 && p <= potMax) return {c:"MONOCICLO", cat:VEL, plate:"MONOCICLO", msg:"VELMPU, monociclo de propulsión eléctrica: de 6 a 25 km/h."};
+      return R("Un monociclo eléctrico debe estar entre 6 y 25 km/h y hasta " + potMax + " W. Revisa el dato o escríbenos.");
     }
-    if (t === "Bicicleta" && !acel) return {c:"", msg:"Cuéntanos si tu bicicleta tiene acelerador."};
-    if (t === "Bicicleta" && acel === "No") {
-      if (v <= 25) return {c:"BICICLETA ELÉCTRICA", plate:"BICI ELÉC.", msg:"Bicicleta eléctrica: el motor solo ayuda al pedalear y se corta a los 25 km/h."};
-      return {c:"REVISAR", warn:true, msg:"Una bicicleta de pedaleo asistido debe cortar la ayuda a los 25 km/h. Revisa el dato o escríbenos."};
+    if (t === "Bicicleta" && acel === "No" && v <= 25 && p <= 1000) {
+      if (una) return {c:"BICICLETA ELÉCTRICA", cat:VEL, plate:"BICI ELÉC.", msg:"VELMPU, bicicleta eléctrica: una plaza, sin acelerador, la ayuda se corta a los 25 km/h."};
+      return {c:"L1e-A", cat:L1, plate:"L1e-A", msg:"Ciclo de motor (L1e-A): pedaleo asistido hasta 25 km/h y 1000 W. Al tener 2 plazas no es VELMPU."};
     }
-    if (v <= 25) return {c:"VMP (A)", plate:"VMP (A)", msg:"Vehículo de movilidad personal (A): de 6 a 25 km/h."};
-    return {c:"VMP (B)", plate:"VMP (B)", msg:"Vehículo de movilidad personal (B): más de 25 y hasta 40 km/h."};
+    if (una && v <= 40 && p <= potMax) {
+      if (v <= 25) return {c:"VMP (A)", cat:VEL, plate:"VMP (A)", msg:"VELMPU, vehículo de movilidad personal (A): de 6 a 25 km/h."};
+      return {c:"VMP (B)", cat:VEL, plate:"VMP (B)", msg:"VELMPU, vehículo de movilidad personal (B): más de 25 y hasta 40 km/h."};
+    }
+    return {c:"L1e-B", cat:L1, plate:"L1e-B", msg:"Ciclomotor de dos ruedas (L1e-B): hasta 45 km/h y 4000 W. No es VELMPU por " + (!una ? "tener 2 plazas" : (v > 40 ? "superar 40 km/h" : "superar " + potMax + " W")) + "."};
   }
 
   const clean = s => (s||"").replace(/[,;"\n\r]/g," ").replace(/\s+/g," ").trim();
@@ -263,7 +315,7 @@
       [clean($("marca").value)||"-","MARCA"],
       [clean($("modelo").value)||"-","MODELO"],
       [$("peso").value ? clean($("peso").value).replace(".",",")+" kg" : "-","PESO"],
-      ["VELMPU","CATEGORÍA"],
+      [cl.cat || (cl.c==="REVISAR"?"?":"-"),"CATEGORÍA"],
       [cl.plate || (cl.c==="REVISAR"?"?":"-"),"CLASE"]
     ];
     const g = $("pv-boxes"); g.innerHTML = "";
@@ -285,7 +337,8 @@
 
   function update(){
     const t = val("tipo");
-    $("accWrap").classList.toggle("hidden", t !== "Bicicleta");
+    $("accWrap").classList.toggle("hidden", !(t === "Bicicleta" || t === "Triciclo"));
+    $("usoWrap").classList.toggle("hidden", t !== "Triciclo");
     $("autoWrap").classList.toggle("hidden", !(t === "Monociclo" || t === "Patineta"));
     $("dirWrap").classList.toggle("hidden", val("entrega") !== "Envío");
 
@@ -293,7 +346,7 @@
     const box = $("claseBox");
     box.classList.toggle("ok", !!cl.c && !cl.warn);
     box.classList.toggle("warn", !!cl.warn);
-    $("claseTxt").textContent = cl.c || "—";
+    $("claseTxt").textContent = cl.cat ? (cl.cat === cl.c ? cl.c : cl.cat + " · " + cl.c) : (cl.c || "—");
     $("claseNote").textContent = cl.msg;
     $("claseNote").classList.toggle("warn", !!cl.warn);
 
@@ -317,9 +370,16 @@
 
     // price
     const code = clean($("codigo").value).toUpperCase();
-    const promo = CODES[code.replace(/\s+/g,"")];
+    const found = CODES[code.replace(/\s+/g,"")];
+    const promo = found && found[2] ? found : null;
     const ref = !!promo;
-    $("codNote").textContent = code ? (ref ? "Código " + promo[1] + " aplicado." : "Ese código no lo reconocemos. Igual lo revisamos por WhatsApp.") : "";
+    const cn = $("codNote"), ci = $("codigo");
+    cn.className = "note"; ci.classList.remove("bad","good"); cn.textContent = "";
+    if (code) {
+      if (ref) { cn.classList.add("ok"); ci.classList.add("good"); cn.textContent = "✓ Código " + promo[1] + " aplicado."; }
+      else if (found) { cn.classList.add("warn"); ci.classList.add("bad"); cn.textContent = "✗ El código " + code + " ya no está activo. Se cobra el precio normal de " + money(PRICE) + "."; }
+      else { cn.classList.add("warn"); ci.classList.add("bad"); cn.textContent = "✗ El código " + code + " no existe. Revisa cómo lo escribiste o déjalo vacío. Se cobra el precio normal de " + money(PRICE) + "."; }
+    }
     const base = ref ? promo[0] : PRICE;
     const inst = $("inst").checked ? INSTALL : 0;
     let html = "<div><span>Placa" + (ref ? " (código " + promo[1] + ")" : "") + "</span><span>" + money(base) + "</span></div>";
@@ -328,7 +388,7 @@
     $("lines").innerHTML = html;
     $("total").textContent = money(base + inst) + (val("entrega") === "Envío" ? " + envío" : "");
     $("total").style.fontSize = val("entrega") === "Envío" ? "30px" : "";
-    return {cl, ref, base, inst, code};
+    return {cl, ref, base, inst, code: ref ? code : ""};
   }
 
   function validate(){
@@ -359,16 +419,16 @@
     const vmax = clean($("vmax").value), serie = serial(), anio = $("anio").value, pot = clean($("pot").value);
     const marca = clean($("marca").value), modelo = clean($("modelo").value), peso = clean($("peso").value);
     const claseCsv = cl.plate || "REVISAR";
-    const csv = [vmax, serie, anio, pot+"W", marca, modelo, peso+" kg", "VELMPU", claseCsv].join(",");
+    const csv = [vmax, serie, anio, pot+"W", marca, modelo, peso+" kg", cl.cat || "REVISAR", claseCsv].join(",");
     const lines = [
       "*PEDIDO PLACA LEY 2486*",
       "",
-      "*Vehículo:* " + val("tipo") + (val("tipo")==="Bicicleta" ? " (acelerador: " + val("acel") + ")" : "") + (val("auto")==="Si" && !$("autoWrap").classList.contains("hidden") ? " · autoequilibrio" : ""),
+      "*Vehículo:* " + val("tipo") + ((val("tipo")==="Bicicleta"||val("tipo")==="Triciclo") ? " (acelerador: " + val("acel") + ")" : "") + (val("tipo")==="Triciclo" ? " · uso: " + val("uso") : "") + (val("plazas")==="2" ? " · 2 plazas" : "") + (val("auto")==="Si" && !$("autoWrap").classList.contains("hidden") ? " · autoequilibrio" : ""),
       "*Marca / modelo:* " + marca + " " + modelo,
       "*Serie:* " + serie,
       "*Año:* " + anio,
       "*Vel. máx:* " + vmax + " km/h · *Potencia:* " + pot + " W · *Peso:* " + peso + " kg",
-      "*Categoría / clase:* VELMPU / " + (cl.c || "REVISAR"),
+      "*Categoría / clase:* " + (cl.cat || "REVISAR") + " / " + (cl.c || "REVISAR"),
       "",
       "*Cliente:* " + clean($("nombre").value),
       "*Celular:* " + $("cel").value.replace(/\D/g,""),
