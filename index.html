@@ -25,6 +25,7 @@
   .help{display:block;font-weight:500;font-size:12.5px;color:var(--mut);margin-top:3px;line-height:1.4}
   input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--txt);background:#0d0d10;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;outline:none}
   input:focus,select:focus,textarea:focus{border-color:var(--yel)}
+  input::placeholder,textarea::placeholder{color:rgba(255,107,91,.28);opacity:1;font-style:italic}
   input.bad,select.bad{border-color:var(--red)}
   input.good{border-color:var(--grn)}
   .note.ok{color:var(--grn)}
@@ -37,7 +38,18 @@
   .chips input:checked+label{background:var(--yel);color:var(--ink);border-color:var(--yel)}
   .chips input:focus-visible+label{outline:2px solid var(--yel);outline-offset:2px}
   .unit{position:relative}
-  .unit input{padding-right:52px}
+  .unit input{padding-right:44px}
+  .row3 .unit input{padding-left:10px;padding-right:36px;font-size:16px;-moz-appearance:textfield}
+  .row3 input::-webkit-outer-spin-button,.row3 input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  #pot{padding-right:26px!important}
+  .row3 input::placeholder{font-size:14px}
+  #vmax{padding-right:38px!important;padding-left:8px!important}
+  #vmax + b{font-size:11px;right:7px}
+  #cel,#ciudad{padding-left:10px;padding-right:8px}
+  #cel::placeholder{letter-spacing:-.3px}
+  .row3{gap:8px!important}
+  .row3 .unit b{right:9px;font-size:13px}
+  .row3{align-items:end}
   .unit b{position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:14px;font-weight:700}
   .clase{display:flex;gap:12px;align-items:center;background:#0d0d10;border:1.5px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:16px}
   .clase .k{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.8px;text-transform:uppercase}
@@ -105,6 +117,10 @@
         <text id="pv-pot" x="82.5" y="20.3" font-size="3.6" text-anchor="middle">-</text>
         <g id="pv-boxes"></g>
       </g>
+      <g pointer-events="none" font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#ffd400" fill-opacity=".3" text-anchor="middle">
+        <text x="52" y="23.4" font-size="4.4" transform="rotate(8 52 23.4)">VISTA PREVIA · NO VÁLIDA PARA FABRICAR</text>
+        <text x="50" y="12.5" font-size="4" transform="rotate(8 50 12.5)">WhatsApp 311 500 7275</text>
+      </g>
     </svg>
     <small>Así se verá tu placa · 104 × 30 mm · aluminio negro mate</small>
   </div>
@@ -155,11 +171,11 @@
       </div>
 
       <div class="row3">
-        <div><label for="vmax">Velocidad máx.</label><div class="unit"><input id="vmax" type="number" inputmode="numeric" min="1" max="99" placeholder="25"><b>km/h</b></div></div>
-        <div><label for="pot">Potencia</label><div class="unit"><input id="pot" type="number" inputmode="numeric" min="1" max="9999" placeholder="350"><b>W</b></div></div>
-        <div><label for="peso">Peso</label><div class="unit"><input id="peso" type="number" inputmode="decimal" min="1" max="200" step="0.1" placeholder="17"><b>kg</b></div></div>
+        <div><label for="vmax">Vel. máx.</label><div class="unit"><input id="vmax" type="number" inputmode="numeric" min="1" max="99" placeholder="Ej. 25"><b>km/h</b></div></div>
+        <div><label for="pot">Potencia</label><div class="unit"><input id="pot" type="number" inputmode="numeric" min="1" max="9999" placeholder="Ej. 350"><b>W</b></div></div>
+        <div><label for="peso">Peso</label><div class="unit"><input id="peso" type="number" inputmode="decimal" min="1" max="400" step="0.1" placeholder="Ej. 17"><b>kg</b></div></div>
       </div>
-      <p class="note">Estos datos están en el manual, en la caja, en la factura o en la etiqueta debajo de la plataforma. Escribe lo que diga el fabricante, no lo que creas que alcanza.</p>
+      <p class="note">Estos datos están en el manual, en la caja, en la factura o en la etiqueta debajo de la plataforma. Escribe lo que diga el fabricante, no lo que creas que alcanza. El <b>peso es con la batería puesta</b> y la <b>potencia es la nominal continua</b>, no la potencia pico o máxima que a veces anuncian.</p>
 
       <div class="clase" id="claseBox">
         <div><div class="k">Categoría y clase según el Anexo 80</div><div class="v" id="claseTxt">—</div></div>
@@ -192,8 +208,8 @@
     <section>
       <h2>2 · Datos para grabar</h2>
       <div class="row">
-        <div><label for="marca">Marca</label><input id="marca" type="text" maxlength="12" placeholder="Xiaomi" autocapitalize="words"></div>
-        <div><label for="modelo">Modelo</label><input id="modelo" type="text" maxlength="12" placeholder="Pro 4"></div>
+        <div><label for="marca">Marca</label><input id="marca" type="text" maxlength="12" placeholder="Ej. Xiaomi" autocapitalize="words"></div>
+        <div><label for="modelo">Modelo</label><input id="modelo" type="text" maxlength="12" placeholder="Ej. Pro 4"></div>
       </div>
       <label for="anio">Año de fabricación</label>
       <select id="anio"><option value="">Selecciona…</option></select>
@@ -209,10 +225,10 @@
     <section>
       <h2>3 · Tus datos y entrega</h2>
       <label for="nombre">Nombre completo</label>
-      <input id="nombre" type="text" autocomplete="name" placeholder="Nombre y apellido">
+      <input id="nombre" type="text" autocomplete="name" placeholder="Ej. Juan Pérez">
       <div class="row">
-        <div><label for="cel">Celular</label><input id="cel" type="tel" inputmode="numeric" maxlength="10" placeholder="3001234567" autocomplete="tel-national"></div>
-        <div><label for="ciudad">Ciudad</label><input id="ciudad" type="text" placeholder="Bogotá" value=""></div>
+        <div><label for="cel">Celular</label><input id="cel" type="tel" inputmode="numeric" maxlength="10" placeholder="Ej. 3001234567" autocomplete="tel-national"></div>
+        <div><label for="ciudad">Ciudad</label><input id="ciudad" type="text" placeholder="Ej. Bogotá" value=""></div>
       </div>
       <label>¿Cómo la recibes?</label>
       <div class="chips">
@@ -221,12 +237,12 @@
       </div>
       <div id="dirWrap" class="hidden">
         <label for="dir">Dirección de envío</label>
-        <input id="dir" type="text" placeholder="Calle, número, barrio, apto">
+        <input id="dir" type="text" placeholder="Ej. Calle 80 #20-15, apto 301">
         <p class="note">El envío se cobra aparte según la ciudad. Te confirmamos el valor por WhatsApp.</p>
       </div>
       <label class="check"><input type="checkbox" id="inst"> Quiero que me la instalen con remaches (+ $10.000, en Bogotá)</label>
       <label for="codigo">Código de referido (opcional)</label>
-      <input id="codigo" type="text" placeholder="Si tienes un código, escríbelo aquí" autocapitalize="characters">
+      <input id="codigo" type="text" autocapitalize="characters">
       <p class="note" id="codNote"></p>
 
       <div class="lines" id="lines"></div>
@@ -238,15 +254,28 @@
   </form>
 
   <section id="done">
-    <h2>Último paso: envíalo por WhatsApp</h2>
-    <div class="step"><b class="n">1</b><span>Toca el botón verde. Se abre WhatsApp con tu pedido ya escrito: solo dale enviar.</span></div>
-    <div class="step"><b class="n">2</b><span>Si tienes dudas con algún dato, puedes mandar una foto de la etiqueta en el mismo chat (opcional).</span></div>
-    <div class="step"><b class="n">3</b><span>Te confirmamos los datos y el pago antes de grabar.</span></div>
-    <a id="waBtn" class="btn wa" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
-    <button type="button" class="ghost" id="copyBtn">Copiar pedido</button>
-    <p class="note">Si WhatsApp no abre, copia el pedido y envíalo al <b style="color:var(--txt)">311 500 7275</b>.</p>
-    <pre id="msg"></pre>
-    <button type="button" class="ghost" id="editBtn">Corregir datos</button>
+    <div id="stepConfirm">
+      <h2>Último paso: confirma tu pedido</h2>
+      <p class="note" style="font-size:14.5px">Revisa la vista previa de arriba. Si todo está bien, envía tu pedido. Si algo está mal, toca "Corregir datos".</p>
+      <div class="lines" id="lines2" style="margin-top:12px"></div>
+      <button type="button" class="btn primary" id="sendBtn">Confirmar y enviar pedido</button>
+      <div class="errors" id="sendErr"></div>
+      <a id="waBtn" class="btn wa" href="#" target="_blank" rel="noopener" style="display:none">Enviar pedido por WhatsApp</a>
+      <button type="button" class="ghost" id="editBtn">Corregir datos</button>
+    </div>
+    <div id="stepOk" style="display:none">
+      <h2>¡Pedido recibido!</h2>
+      <div style="text-align:center;margin:6px 0 14px">
+        <div class="note" style="margin:0">Tu número de pedido es</div>
+        <div id="okId" style="font-family:Anton,Impact,sans-serif;font-size:56px;color:var(--yel);letter-spacing:2px">#----</div>
+        <div class="note" style="margin:0">Total: <b id="okTotal" style="color:var(--txt)"></b></div>
+      </div>
+      <div class="step"><b class="n">1</b><span>Escríbenos por WhatsApp con tu número de pedido para coordinar el pago.</span></div>
+      <div class="step"><b class="n">2</b><span>Cuando se confirme el pago, grabamos tu placa y coordinamos la entrega.</span></div>
+      <a id="waOk" class="btn wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <p class="note">O escríbenos al <b style="color:var(--txt)">311 500 7275</b> con tu número de pedido.</p>
+    </div>
+    <pre id="msg" hidden></pre>
   </section>
 
   <footer>Lámina en el formato del Anexo 81 de la Resolución 20263040030675 de 2026 (Ministerio de Transporte).<br>WhatsApp 311 500 7275</footer>
@@ -255,16 +284,28 @@
 <script>
 (function(){
   const WA = "573115007275";
+  // URL de la aplicación web de Google Apps Script (termina en /exec)
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvCB_nJGMFLG0p6KC89lYxlo4t6_gJCgK_Niou5ozgfU-Q-SWkE9A8AuzfUY_5zaY/exec";
+  const USE_SHEET = /^https:\/\/script\.google\.com\//.test(SCRIPT_URL);
   const PRICE = 35000, INSTALL = 10000;
-  // Códigos de promoción: clave sin espacios en MAYÚSCULAS → [precio, nombre, activo]
-  // Para desactivar un código, cambia true por false. Para borrarlo, elimina su línea.
+  // Códigos de promoción protegidos: no se guardan en texto. Para activar/desactivar,
+  // cambia true/false según el número (#) de tu lista privada.
   const CODES = {
-    "SCOOTERS":   [25000, "Scooters Co", true],
-    "SCOOTERSCO": [25000, "Scooters Co", true],
-    "DESTEC":     [30000, "Destec",      true],
-    "CITYBIKE":   [20000, "City Bike",   true],
-    "EMP18X":     [18000, "Empresa",     true]
+    "1fe0e86008ee40": [25000, "U2Nvb3RlcnMgQ28=", true],   // #1
+    "895a160b9c1bd": [25000, "U2Nvb3RlcnMgQ28=", true],   // #2
+    "1957a78b1f33a6": [30000, "RGVzdGVj", true],   // #3
+    "184a8be778ec03": [20000, "Q2l0eSBCaWtl", true],   // #4
+    "1433ca9a0a91c1": [18000, "RW1wcmVzYQ==", true],   // #5
+    "6f78459d51995": [30000, "UGluYXI=", true],   // #6
+    "dd6a4987a2768": [30000, "Q2FtcGHDsWEgMjAyNw==", true]   // #7
   };
+  const h53 = (str, seed = 2486) => { let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+    for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16); };
+  const lookup = c => { const r = CODES[h53(c)]; if (!r) return null;
+    let n = r[1]; try { n = decodeURIComponent(escape(atob(r[1]))); } catch(e) {} return [r[0], n, r[2]]; };
   const $ = id => document.getElementById(id);
   const val = name => (document.querySelector('input[name="'+name+'"]:checked')||{}).value || "";
   const money = n => "$" + n.toLocaleString("es-CO").replace(/,/g,".");
@@ -370,19 +411,20 @@
 
     // price
     const code = clean($("codigo").value).toUpperCase();
-    const found = CODES[code.replace(/\s+/g,"")];
+    const found = lookup(code.replace(/\s+/g,""));
     const promo = found && found[2] ? found : null;
     const ref = !!promo;
     const cn = $("codNote"), ci = $("codigo");
     cn.className = "note"; ci.classList.remove("bad","good"); cn.textContent = "";
     if (code) {
-      if (ref) { cn.classList.add("ok"); ci.classList.add("good"); cn.textContent = "✓ Código " + promo[1] + " aplicado."; }
+      if (ref) { cn.classList.add("ok"); ci.classList.add("good"); cn.textContent = "✓ Código " + promo[1] + " aplicado: ahorras " + money(PRICE - promo[0]) + " (" + Math.round((PRICE - promo[0]) * 100 / PRICE) + "%)."; }
       else if (found) { cn.classList.add("warn"); ci.classList.add("bad"); cn.textContent = "✗ El código " + code + " ya no está activo. Se cobra el precio normal de " + money(PRICE) + "."; }
       else { cn.classList.add("warn"); ci.classList.add("bad"); cn.textContent = "✗ El código " + code + " no existe. Revisa cómo lo escribiste o déjalo vacío. Se cobra el precio normal de " + money(PRICE) + "."; }
     }
     const base = ref ? promo[0] : PRICE;
     const inst = $("inst").checked ? INSTALL : 0;
-    let html = "<div><span>Placa" + (ref ? " (código " + promo[1] + ")" : "") + "</span><span>" + money(base) + "</span></div>";
+    let html = "<div><span>Placa</span><span>" + money(PRICE) + "</span></div>";
+    if (ref) html += "<div style=\"color:var(--grn)\"><span>Descuento código " + promo[1] + "</span><span>−" + money(PRICE - base) + "</span></div>";
     if (inst) html += "<div><span>Instalación</span><span>" + money(inst) + "</span></div>";
     if (val("entrega") === "Envío") html += "<div><span>Envío</span><span>Se confirma</span></div>";
     $("lines").innerHTML = html;
@@ -435,7 +477,7 @@
       "*Ciudad:* " + clean($("ciudad").value),
       "*Entrega:* " + val("entrega") + (val("entrega")==="Envío" ? " — " + clean($("dir").value) : ""),
       "*Instalación:* " + ($("inst").checked ? "Sí" : "No"),
-      st.code ? "*Código:* " + st.code : "",
+      st.code ? "*Código:* " + st.code + " (descuento " + money(PRICE - st.base) + ")" : "",
       "*Total:* " + money(st.base + st.inst) + (val("entrega")==="Envío" ? " + envío" : ""),
       "",
       "CSV: " + csv,
@@ -448,6 +490,7 @@
   document.addEventListener("input", update);
   document.addEventListener("change", update);
 
+  let lastSt = null;
   $("f").addEventListener("submit", ev => {
     ev.preventDefault();
     const st = update();
@@ -458,23 +501,56 @@
       box.style.display = "block"; box.scrollIntoView({behavior:"smooth", block:"center"}); return;
     }
     box.style.display = "none";
-    const msg = buildMsg(st);
-    $("msg").textContent = msg;
-    $("waBtn").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+    lastSt = st;
+    $("lines2").innerHTML = $("lines").innerHTML + '<div style="font-weight:800;color:var(--txt)"><span>Total</span><span>' + $("total").textContent + "</span></div>";
+    if (USE_SHEET) { $("sendBtn").style.display = "block"; $("waBtn").style.display = "none"; }
+    else { $("sendBtn").style.display = "none"; $("waBtn").style.display = "block";
+           $("waBtn").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(buildMsg(st)); }
+    $("sendErr").style.display = "none";
+    $("stepConfirm").style.display = "block"; $("stepOk").style.display = "none";
     $("f").style.display = "none";
     $("done").style.display = "block";
     window.scrollTo({top:0, behavior:"smooth"});
   });
 
-  $("editBtn").addEventListener("click", () => { $("done").style.display = "none"; $("f").style.display = "block"; });
-  $("copyBtn").addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText($("msg").textContent); $("copyBtn").textContent = "¡Copiado!"; }
-    catch(e) {
-      const r = document.createRange(); r.selectNodeContents($("msg")); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-      $("copyBtn").textContent = "Texto seleccionado: cópialo";
-    }
-    setTimeout(()=> $("copyBtn").textContent = "Copiar pedido", 2500);
+  function payload(st){
+    const cl = st.cl;
+    return {
+      nombre: clean($("nombre").value), celular: $("cel").value.replace(/\D/g,""), ciudad: clean($("ciudad").value),
+      entrega: val("entrega"), direccion: val("entrega")==="Envío" ? clean($("dir").value) : "",
+      instalacion: $("inst").checked, codigo: st.code || "",
+      tipo: val("tipo"), plazas: val("plazas")==="2" ? "2 o más" : "1",
+      acelerador: $("accWrap").classList.contains("hidden") ? "" : val("acel"),
+      uso: $("usoWrap").classList.contains("hidden") ? "" : val("uso"),
+      autoequilibrio: $("autoWrap").classList.contains("hidden") ? "" : val("auto"),
+      vmax: clean($("vmax").value), pot: clean($("pot").value), peso: clean($("peso").value),
+      marca: clean($("marca").value), modelo: clean($("modelo").value), anio: $("anio").value, serie: serial(),
+      categoria: cl.cat || "REVISAR", clase: cl.plate || "REVISAR"
+    };
+  }
+
+  $("sendBtn").addEventListener("click", async () => {
+    const btn = $("sendBtn"), err = $("sendErr");
+    btn.disabled = true; btn.textContent = "Enviando…"; err.style.display = "none";
+    try {
+      const r = await fetch(SCRIPT_URL, {method:"POST", body: JSON.stringify(payload(lastSt))});
+      const txt = await r.text();
+      let j; try { j = JSON.parse(txt); } catch(_) { throw new Error("Respuesta no válida (" + r.status + "): " + txt.replace(/<[^>]+>/g," ").replace(/\s+/g," ").slice(0,160)); }
+      if (!j.ok) throw new Error(j.error || "error");
+      $("okId").textContent = "#" + j.id;
+      $("okTotal").textContent = money(j.total) + (val("entrega")==="Envío" ? " + envío" : "");
+      const m = "Hola, acabo de hacer el pedido #" + j.id + " de placa Ley 2486 a nombre de " + clean($("nombre").value) +
+                ". Total: " + money(j.total) + (val("entrega")==="Envío" ? " + envío" : "") + ". ¿Cómo hago el pago?";
+      $("waOk").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
+      $("stepConfirm").style.display = "none"; $("stepOk").style.display = "block";
+      window.scrollTo({top:0, behavior:"smooth"});
+    } catch(e) {
+      err.innerHTML = "<b>No pudimos enviar tu pedido.</b> Revisa tu conexión e inténtalo de nuevo. Si sigue fallando, escríbenos al 311 500 7275.<br><small style=\"opacity:.6\">Detalle: " + String(e.message || e).replace(/</g,"&lt;") + "</small>";
+      err.style.display = "block";
+    } finally { btn.disabled = false; btn.textContent = "Confirmar y enviar pedido"; }
   });
+
+  $("editBtn").addEventListener("click", () => { $("done").style.display = "none"; $("f").style.display = "block"; });
 
   update();
 })();
