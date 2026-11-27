@@ -611,11 +611,12 @@
       const txt = await r.text();
       let j; try { j = JSON.parse(txt); } catch(_) { throw new Error("Respuesta no válida (" + r.status + "): " + txt.replace(/<[^>]+>/g," ").replace(/\s+/g," ").slice(0,160)); }
       if (!j.ok) throw new Error(j.error || "error");
-      GRUPO.push({id: j.id, total: Number(j.total) || 0, veh: (clean($("marca").value) + " " + clean($("modelo").value)).trim()});
+      const tPag = lastSt.base + lastSt.inst;   // total que el cliente vio en la página
+      GRUPO.push({id: j.id, total: tPag, cod: lastSt.code || "", veh: (clean($("marca").value) + " " + clean($("modelo").value)).trim()});
       const env = val("entrega")==="Envío" ? " + envío" : "";
       const suma = GRUPO.reduce((a,g)=>a+g.total,0), ids = GRUPO.map(g=>"#"+g.id);
       $("okId").textContent = "#" + j.id;
-      $("okTotal").textContent = money(j.total) + env;
+      $("okTotal").textContent = money(tPag) + env;
       if (GRUPO.length > 1) {
         $("okLista").innerHTML = "Llevas <b>" + GRUPO.length + " placas</b> en un solo envío:<br>" +
           GRUPO.map(g=>"#"+g.id+" · "+(g.veh||"vehículo").replace(/</g,"&lt;")+" · "+money(g.total)).join("<br>") +
@@ -624,7 +625,8 @@
       } else $("okLista").style.display = "none";
       const m = "Hola, acabo de hacer " + (GRUPO.length>1 ? "los pedidos " + ids.join(", ") + " (" + GRUPO.length + " placas, un solo envío)" : "el pedido " + ids[0]) +
                 " de placa Ley 2486 a nombre de " + clean($("nombre").value) +
-                ". Total: " + money(suma) + env + ". ¿Cómo hago el pago?";
+                ". Total: " + money(suma) + env +
+                (GRUPO.some(g=>g.cod) ? " (código " + [...new Set(GRUPO.filter(g=>g.cod).map(g=>g.cod))].join(", ") + ")" : "") + ". ¿Cómo hago el pago?";
       $("waOk").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
       $("stepConfirm").style.display = "none"; $("stepOk").style.display = "block";
       setTimeout(() => irA($("done")), 30);
