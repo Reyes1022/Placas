@@ -297,7 +297,8 @@
     "184a8be778ec03": [20000, "Q2l0eSBCaWtl", true],   // #4
     "1433ca9a0a91c1": [18000, "RW1wcmVzYQ==", true],   // #5
     "6f78459d51995": [30000, "UGluYXI=", true],   // #6
-    "dd6a4987a2768": [30000, "Q2FtcGHDsWEgMjAyNw==", true]   // #7
+    "dd6a4987a2768": [30000, "Q2FtcGHDsWEgMjAyNw==", true],   // #7
+    "1ef11ca1a0cc2c": [27000, "QmxhY2sgV2Vla2VuZA==", true, "2026-11-30T05:00:00Z"]   // #8 vence dom 29 nov 23:59
   };
   const h53 = (str, seed = 2486) => { let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
     for (let i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
@@ -305,6 +306,7 @@
     h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16); };
   const lookup = c => { const r = CODES[h53(c)]; if (!r) return null;
+    if (r[3] && Date.now() >= Date.parse(r[3])) return [r[0], "", false];
     let n = r[1]; try { n = decodeURIComponent(escape(atob(r[1]))); } catch(e) {} return [r[0], n, r[2]]; };
   const $ = id => document.getElementById(id);
   const val = name => (document.querySelector('input[name="'+name+'"]:checked')||{}).value || "";
@@ -525,7 +527,7 @@
       autoequilibrio: $("autoWrap").classList.contains("hidden") ? "" : val("auto"),
       vmax: clean($("vmax").value), pot: clean($("pot").value), peso: clean($("peso").value),
       marca: clean($("marca").value), modelo: clean($("modelo").value), anio: $("anio").value, serie: serial(),
-      categoria: cl.cat || "REVISAR", clase: cl.plate || "REVISAR"
+      categoria: cl.cat || "REVISAR", clase: cl.plate || "REVISAR", visitante: VID
     };
   }
 
@@ -551,6 +553,32 @@
   });
 
   $("editBtn").addEventListener("click", () => { $("done").style.display = "none"; $("f").style.display = "block"; });
+
+  // ===== Contador de visitas (los datos van solo a la hoja del dueño) =====
+  let VID = "";
+  try {
+    if (location.hash === "#yo") { localStorage.setItem("pl_vid", "DUENO"); history.replaceState(null, "", location.pathname); }
+    VID = localStorage.getItem("pl_vid") || "";
+    if (!VID) { VID = "V-" + Math.random().toString(36).slice(2, 8).toUpperCase(); localStorage.setItem("pl_vid", VID); }
+  } catch (e) { VID = "V-" + Math.random().toString(36).slice(2, 8).toUpperCase(); }
+  function track(evento, extra) {
+    if (!USE_SHEET) return;
+    try { fetch(SCRIPT_URL, { method: "POST", mode: "no-cors", keepalive: true,
+      body: JSON.stringify(Object.assign({ evento: evento, visitante: VID }, extra || {})) }).catch(() => {}); } catch (e) {}
+  }
+  let lastCalc = "", calcTimer = null;
+  function trackCalc() {
+    const cl = clase();
+    if (!cl.c) return;
+    const key = cl.c + "|" + clean($("marca").value) + "|" + clean($("modelo").value) + "|" + $("vmax").value + "|" + $("pot").value + "|" + $("peso").value;
+    if (key === lastCalc) return;
+    clearTimeout(calcTimer);
+    calcTimer = setTimeout(() => { lastCalc = key;
+      track("calculo", { categoria: cl.cat || "REVISAR", clase: cl.c, marca: clean($("marca").value), modelo: clean($("modelo").value) }); }, 4000);
+  }
+  document.addEventListener("input", trackCalc);
+  document.addEventListener("change", trackCalc);
+  track("visita");
 
   update();
 })();
