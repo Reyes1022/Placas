@@ -282,16 +282,16 @@
     </div>
     <div id="stepOk" style="display:none">
       <h2>¡Pedido recibido!</h2>
-      <div style="text-align:center;margin:6px 0 14px">
-        <div class="note" style="margin:0">Tu número de pedido es</div>
-        <div id="okId" style="font-family:Anton,Impact,sans-serif;font-size:56px;color:var(--yel);letter-spacing:2px">#----</div>
-        <div class="note" style="margin:0">Total: <b id="okTotal" style="color:var(--txt)"></b></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px">
+        <div><div class="note" style="margin:0">Tu número de pedido</div>
+          <div id="okId" style="font-family:Anton,Impact,sans-serif;font-size:40px;line-height:1.05;color:var(--yel);letter-spacing:2px">#----</div></div>
+        <div style="text-align:right"><div class="note" style="margin:0">Total</div><b id="okTotal" style="font-size:17px"></b></div>
       </div>
-      <div class="step"><b class="n">1</b><span>Escríbenos por WhatsApp con tu número de pedido para coordinar el pago.</span></div>
-      <div class="step"><b class="n">2</b><span>Cuando se confirme el pago, grabamos tu placa y coordinamos la entrega.</span></div>
-      <div class="otra" id="okLista" style="display:none"></div>
-      <a id="waOk" class="btn wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a id="waOk" class="btn wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp para pagar</a>
       <button type="button" class="ghost" id="otraBtn">➕ Pedir otra placa con los mismos datos de entrega</button>
+      <div class="otra" id="okLista" style="display:none;margin-top:14px"></div>
+      <div class="step" style="margin-top:16px"><b class="n">1</b><span>Escríbenos por WhatsApp con tu número de pedido para coordinar el pago.</span></div>
+      <div class="step"><b class="n">2</b><span>Cuando se confirme el pago, grabamos tu placa y coordinamos la entrega.</span></div>
       <p class="note">O escríbenos al <b style="color:var(--txt)">311 500 7275</b> con tu número de pedido.</p>
     </div>
     <pre id="msg" hidden></pre>
@@ -396,6 +396,8 @@
     return {c:"L1e-B", cat:L1, plate:"L1e-B", msg:"Ciclomotor de dos ruedas (L1e-B): hasta 45 km/h y 4000 W. No es VELMPU por " + (!una ? "tener 2 plazas" : (v > 40 ? "superar 40 km/h" : "superar " + potMax + " W")) + "."};
   }
 
+  const irA = el => { const pw = document.querySelector(".plate-wrap"), off = pw ? pw.offsetHeight : 0;
+    window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off + 6), behavior:"smooth"}); };
   const clean = s => (s||"").replace(/[,;"\n\r]/g," ").replace(/\s+/g," ").trim();
   const serial = () => clean($("serie").value).toUpperCase();
 
@@ -582,7 +584,7 @@
     $("stepConfirm").style.display = "block"; $("stepOk").style.display = "none";
     $("f").style.display = "none";
     $("done").style.display = "block";
-    window.scrollTo({top:0, behavior:"smooth"});
+    setTimeout(() => irA($("done")), 30);
   });
 
   function payload(st){
@@ -625,7 +627,7 @@
                 ". Total: " + money(suma) + env + ". ¿Cómo hago el pago?";
       $("waOk").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
       $("stepConfirm").style.display = "none"; $("stepOk").style.display = "block";
-      window.scrollTo({top:0, behavior:"smooth"});
+      setTimeout(() => irA($("done")), 30);
     } catch(e) {
       err.innerHTML = "<b>No pudimos enviar tu pedido.</b> Revisa tu conexión e inténtalo de nuevo. Si sigue fallando, escríbenos al 311 500 7275.<br><small style=\"opacity:.6\">Detalle: " + String(e.message || e).replace(/</g,"&lt;") + "</small>";
       err.style.display = "block";
@@ -647,7 +649,7 @@
     $("otraBan").style.display = "block";
     $("done").style.display = "none"; $("f").style.display = "block";
     document.dispatchEvent(new Event("change"));
-    window.scrollTo({top:0, behavior:"smooth"});
+    setTimeout(() => irA($("otraBan")), 30);
   });
 
   $("editBtn").addEventListener("click", () => { $("done").style.display = "none"; $("f").style.display = "block"; });
