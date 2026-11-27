@@ -73,10 +73,24 @@
   .errors ul{margin:6px 0 0;padding-left:18px}
   #done{display:none}
   #done pre{white-space:pre-wrap;background:#0d0d10;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13.5px;line-height:1.5;color:var(--txt);max-height:320px;overflow:auto}
+  .solo{display:flex;gap:10px;align-items:flex-start;background:rgba(255,212,0,.08);border:1.5px dashed rgba(255,212,0,.55);border-radius:12px;padding:11px 12px;margin:0 0 14px;font-size:13.5px;line-height:1.45;color:var(--txt)}
+  .solo i{font-style:normal;font-size:18px;line-height:1.1}
+  .otra{background:rgba(255,212,0,.1);border:1.5px solid var(--yel);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.45}
+  .otra b{color:var(--yel)}
   .step{display:flex;gap:12px;margin:12px 0;font-size:14.5px;line-height:1.45}
   .step b.n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--yel);color:var(--ink);display:grid;place-items:center;font-weight:800}
   footer{color:var(--mut);font-size:12px;text-align:center;margin-top:28px;line-height:1.6}
   .hidden{display:none!important}
+  .faltan{margin-top:10px;background:rgba(255,212,0,.07);border:1.5px dashed var(--yel);border-radius:12px;padding:12px 14px;font-size:14px}
+  .faltan b{display:block;color:var(--yel);margin-bottom:6px}
+  .faltan ul{list-style:none;margin:0;padding:0}
+  .faltan li{padding:5px 0;cursor:pointer;color:var(--txt)}
+  .faltan li::before{content:"○ ";color:var(--yel);font-weight:800}
+  .faltan li.ok{color:var(--mut);text-decoration:line-through;cursor:default}
+  .faltan li.ok::before{content:"✓ ";color:var(--grn)}
+  .need{border-color:var(--yel)!important;box-shadow:0 0 0 3px rgba(255,212,0,.18)}
+  .chips.need{border:1.5px dashed var(--yel);border-radius:14px;padding:6px;box-shadow:none}
+
   details.norma{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#0d0d10}
   details.norma summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--yel)}
   details.norma table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
@@ -126,6 +140,7 @@
   </div>
 
   <form id="f" novalidate>
+    <div class="otra" id="otraBan" style="display:none"></div>
     <section>
       <h2>1 · Tu vehículo</h2>
       <label>¿Qué tipo de vehículo es?</label>
@@ -171,9 +186,9 @@
       </div>
 
       <div class="row3">
-        <div><label for="vmax">Vel. máx.</label><div class="unit"><input id="vmax" type="number" inputmode="numeric" min="1" max="99" placeholder="Ej. 25"><b>km/h</b></div></div>
-        <div><label for="pot">Potencia</label><div class="unit"><input id="pot" type="number" inputmode="numeric" min="1" max="9999" placeholder="Ej. 350"><b>W</b></div></div>
-        <div><label for="peso">Peso</label><div class="unit"><input id="peso" type="number" inputmode="decimal" min="1" max="400" step="0.1" placeholder="Ej. 17"><b>kg</b></div></div>
+        <div><label for="vmax">Vel. máx.</label><div class="unit"><input id="vmax" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="Ej. 25"><b>km/h</b></div></div>
+        <div><label for="pot">Potencia</label><div class="unit"><input id="pot" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="Ej. 350"><b>W</b></div></div>
+        <div><label for="peso">Peso</label><div class="unit"><input id="peso" type="text" inputmode="decimal" maxlength="5" autocomplete="off" placeholder="Ej. 17"><b>kg</b></div></div>
       </div>
       <p class="note">Estos datos están en el manual, en la caja, en la factura o en la etiqueta debajo de la plataforma. Escribe lo que diga el fabricante, no lo que creas que alcanza. El <b>peso es con la batería puesta</b> y la <b>potencia es la nominal continua</b>, no la potencia pico o máxima que a veces anuncian.</p>
 
@@ -181,6 +196,7 @@
         <div><div class="k">Categoría y clase según el Anexo 80</div><div class="v" id="claseTxt">—</div></div>
       </div>
       <p class="note" id="claseNote">Llena tipo, velocidad y potencia, y la clase se calcula sola.</p>
+      <div id="faltan" class="faltan"></div>
 
       <details class="norma">
         <summary>Ver categorías y clases según la norma</summary>
@@ -223,11 +239,12 @@
     </section>
 
     <section>
-      <h2>3 · Tus datos y entrega</h2>
+      <h2>3 · Datos para la entrega</h2>
+      <div class="solo"><i>🔒</i><span><b>Estos datos NO van en la placa.</b> Son solo para contactarte y entregarte el pedido. En la placa se graban únicamente los datos del vehículo.</span></div>
       <label for="nombre">Nombre completo</label>
       <input id="nombre" type="text" autocomplete="name" placeholder="Ej. Juan Pérez">
       <div class="row">
-        <div><label for="cel">Celular</label><input id="cel" type="tel" inputmode="numeric" maxlength="10" placeholder="Ej. 3001234567" autocomplete="tel-national"></div>
+        <div><label for="cel">Celular</label><input id="cel" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="24" placeholder="Ej. 3001234567" autocomplete="tel-national"></div>
         <div><label for="ciudad">Ciudad</label><input id="ciudad" type="text" placeholder="Ej. Bogotá" value=""></div>
       </div>
       <label>¿Cómo la recibes?</label>
@@ -272,7 +289,9 @@
       </div>
       <div class="step"><b class="n">1</b><span>Escríbenos por WhatsApp con tu número de pedido para coordinar el pago.</span></div>
       <div class="step"><b class="n">2</b><span>Cuando se confirme el pago, grabamos tu placa y coordinamos la entrega.</span></div>
+      <div class="otra" id="okLista" style="display:none"></div>
       <a id="waOk" class="btn wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <button type="button" class="ghost" id="otraBtn">➕ Pedir otra placa con los mismos datos de entrega</button>
       <p class="note">O escríbenos al <b style="color:var(--txt)">311 500 7275</b> con tu número de pedido.</p>
     </div>
     <pre id="msg" hidden></pre>
@@ -309,6 +328,33 @@
     if (r[3] && Date.now() >= Date.parse(r[3])) return [r[0], "", false];
     let n = r[1]; try { n = decodeURIComponent(escape(atob(r[1]))); } catch(e) {} return [r[0], n, r[2]]; };
   const $ = id => document.getElementById(id);
+
+  // Solo un número por casilla: borra guiones, espacios, letras y rangos (ej. "25-35")
+  const soloNum = (id, dec) => $(id).addEventListener("input", e => {
+    const el = e.target; let v = el.value.replace(",", ".");
+    if (dec) { v = v.replace(/[^0-9.]/g, ""); const i = v.indexOf("."); if (i >= 0) v = v.slice(0, i+1) + v.slice(i+1).replace(/\./g, "").slice(0, 1); if (v[0] === ".") v = "0" + v; }
+    else v = v.replace(/[^0-9]/g, "");
+    v = v.replace(/^0+(?=\d)/, "");
+    if (v !== el.value) el.value = v;
+  }, true);
+  // Marca y modelo: Primera Letra En Mayúscula; las partes con números van en mayúscula (EB-2B, GT2)
+  const cap = w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+  const titulo = t => t.split(/(\s+)/).map(w => /\d/.test(w) ? w.toUpperCase() : w.split(/([\-\/])/).map(cap).join("")).join("");
+  ["marca","modelo"].forEach(id => $(id).addEventListener("input", e => {
+    const el = e.target, v = titulo(el.value);
+    if (v !== el.value) { const c = el.selectionStart; el.value = v; try { el.setSelectionRange(c, c); } catch(_) {} }
+  }, true));
+  // Al salir de cualquier casilla de texto: quita espacios al inicio, al final y dobles
+  document.querySelectorAll('input[type="text"], input[type="tel"]').forEach(el => el.addEventListener("blur", () => {
+    const v = el.value.replace(/\s+/g, " ").trim();
+    if (v !== el.value) { el.value = v; el.dispatchEvent(new Event("input", {bubbles:true})); }
+  }));
+  soloNum("vmax"); soloNum("pot"); soloNum("peso", true); 
+  $("cel").addEventListener("input", e => {          // celular: solo números, quita el +57 si lo escriben
+    const el = e.target; let v = el.value.replace(/\D/g, "");
+    if (v.length > 10 && v.startsWith("57")) v = v.slice(2);
+    v = v.slice(0, 10); if (v !== el.value) el.value = v;
+  }, true);
   const val = name => (document.querySelector('input[name="'+name+'"]:checked')||{}).value || "";
   const money = n => "$" + n.toLocaleString("es-CO").replace(/,/g,".");
 
@@ -320,7 +366,7 @@
   function clase(){
     const t = val("tipo"), v = parseFloat($("vmax").value), p = parseFloat($("pot").value), w = parseFloat($("peso").value);
     const acel = val("acel"), auto = val("auto") === "Si", una = val("plazas") !== "2";
-    if (!t || isNaN(v) || isNaN(p) || isNaN(w)) return {c:"", msg:"Llena tipo, velocidad, potencia y peso, y la categoría y clase se calculan solas."};
+    if (!t || isNaN(v) || isNaN(p) || isNaN(w)) return {c:"", msg:"La categoría y la clase se calculan solas cuando completes estos datos."};
     if ((t === "Bicicleta" || t === "Triciclo") && !acel) return {c:"", msg:"Cuéntanos si tiene acelerador."};
     const R = m => ({c:"REVISAR", warn:true, msg:m});
     if (v < 6) return R("Menos de 6 km/h no está en las clases de la norma. Revisa el dato o escríbenos.");
@@ -391,6 +437,23 @@
     box.classList.toggle("warn", !!cl.warn);
     $("claseTxt").textContent = cl.cat ? (cl.cat === cl.c ? cl.c : cl.cat + " · " + cl.c) : (cl.c || "—");
     $("claseNote").textContent = cl.msg;
+    // Lista de lo que falta para calcular la categoría y la clase
+    const tt = val("tipo");
+    const req = [
+      {k:"tipo", txt:"Tipo de vehículo", ok: !!tt, el: $("tipo")},
+      {k:"acel", txt:"¿Avanza con acelerador?", ok: !!val("acel"), el: $("accWrap").querySelector(".chips"), show: tt==="Bicicleta"||tt==="Triciclo"},
+      {k:"vmax", txt:"Velocidad máxima (km/h)", ok: $("vmax").value!=="", el: $("vmax")},
+      {k:"pot", txt:"Potencia (W)", ok: $("pot").value!=="", el: $("pot")},
+      {k:"peso", txt:"Peso con batería (kg)", ok: $("peso").value!=="", el: $("peso")}
+    ].filter(r => r.show !== false);
+    const pend = req.filter(r => !r.ok);
+    const fz = $("faltan");
+    req.forEach(r => r.el && r.el.classList.toggle("need", !r.ok && pend.length < req.length));
+    if (pend.length && !cl.c) {
+      fz.style.display = "block";
+      fz.innerHTML = "<b>Para calcular tu categoría y clase te falta" + (pend.length > 1 ? "n " + pend.length + " datos" : " 1 dato") + ":</b><ul>" +
+        req.map(r => '<li data-k="' + r.k + '" class="' + (r.ok ? "ok" : "") + '">' + r.txt + "</li>").join("") + "</ul>";
+    } else { fz.style.display = "none"; fz.innerHTML = ""; }
     $("claseNote").classList.toggle("warn", !!cl.warn);
 
     // plate preview
@@ -489,6 +552,13 @@
     return lines.filter(l => l !== "" || true).join("\n").replace(/\n{3,}/g,"\n\n");
   }
 
+  $("faltan").addEventListener("click", e => {
+    const li = e.target.closest("li"); if (!li || li.classList.contains("ok")) return;
+    const map = {tipo: $("tipo"), acel: $("accWrap"), vmax: $("vmax"), pot: $("pot"), peso: $("peso")};
+    const el = map[li.dataset.k]; if (!el) return;
+    el.scrollIntoView({behavior:"smooth", block:"center"});
+    if (el.focus && el.tagName === "INPUT") setTimeout(() => el.focus(), 400);
+  });
   document.addEventListener("input", update);
   document.addEventListener("change", update);
 
@@ -519,7 +589,7 @@
     const cl = st.cl;
     return {
       nombre: clean($("nombre").value), celular: $("cel").value.replace(/\D/g,""), ciudad: clean($("ciudad").value),
-      entrega: val("entrega"), direccion: val("entrega")==="Envío" ? clean($("dir").value) : "",
+      entrega: val("entrega") + (GRUPO.length ? " (junto con #" + GRUPO.map(g=>g.id).join(", #") + ")" : ""), direccion: val("entrega")==="Envío" ? clean($("dir").value) : "",
       instalacion: $("inst").checked, codigo: st.code || "",
       tipo: val("tipo"), plazas: val("plazas")==="2" ? "2 o más" : "1",
       acelerador: $("accWrap").classList.contains("hidden") ? "" : val("acel"),
@@ -539,10 +609,20 @@
       const txt = await r.text();
       let j; try { j = JSON.parse(txt); } catch(_) { throw new Error("Respuesta no válida (" + r.status + "): " + txt.replace(/<[^>]+>/g," ").replace(/\s+/g," ").slice(0,160)); }
       if (!j.ok) throw new Error(j.error || "error");
+      GRUPO.push({id: j.id, total: Number(j.total) || 0, veh: (clean($("marca").value) + " " + clean($("modelo").value)).trim()});
+      const env = val("entrega")==="Envío" ? " + envío" : "";
+      const suma = GRUPO.reduce((a,g)=>a+g.total,0), ids = GRUPO.map(g=>"#"+g.id);
       $("okId").textContent = "#" + j.id;
-      $("okTotal").textContent = money(j.total) + (val("entrega")==="Envío" ? " + envío" : "");
-      const m = "Hola, acabo de hacer el pedido #" + j.id + " de placa Ley 2486 a nombre de " + clean($("nombre").value) +
-                ". Total: " + money(j.total) + (val("entrega")==="Envío" ? " + envío" : "") + ". ¿Cómo hago el pago?";
+      $("okTotal").textContent = money(j.total) + env;
+      if (GRUPO.length > 1) {
+        $("okLista").innerHTML = "Llevas <b>" + GRUPO.length + " placas</b> en un solo envío:<br>" +
+          GRUPO.map(g=>"#"+g.id+" · "+(g.veh||"vehículo").replace(/</g,"&lt;")+" · "+money(g.total)).join("<br>") +
+          "<br><b>Total: " + money(suma) + env + "</b>";
+        $("okLista").style.display = "block";
+      } else $("okLista").style.display = "none";
+      const m = "Hola, acabo de hacer " + (GRUPO.length>1 ? "los pedidos " + ids.join(", ") + " (" + GRUPO.length + " placas, un solo envío)" : "el pedido " + ids[0]) +
+                " de placa Ley 2486 a nombre de " + clean($("nombre").value) +
+                ". Total: " + money(suma) + env + ". ¿Cómo hago el pago?";
       $("waOk").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(m);
       $("stepConfirm").style.display = "none"; $("stepOk").style.display = "block";
       window.scrollTo({top:0, behavior:"smooth"});
@@ -550,6 +630,24 @@
       err.innerHTML = "<b>No pudimos enviar tu pedido.</b> Revisa tu conexión e inténtalo de nuevo. Si sigue fallando, escríbenos al 311 500 7275.<br><small style=\"opacity:.6\">Detalle: " + String(e.message || e).replace(/</g,"&lt;") + "</small>";
       err.style.display = "block";
     } finally { btn.disabled = false; btn.textContent = "Confirmar y enviar pedido"; }
+  });
+
+  // ===== Varias placas con los mismos datos de entrega =====
+  const GRUPO = [];
+  $("otraBtn").addEventListener("click", () => {
+    const keep = {};
+    ["nombre","cel","ciudad","dir","codigo"].forEach(k => keep[k] = $(k).value);
+    const ent = val("entrega"), inst = $("inst").checked;
+    $("f").reset();
+    Object.keys(keep).forEach(k => $(k).value = keep[k]);
+    document.querySelectorAll('input[name="entrega"]').forEach(r => r.checked = (r.value === ent));
+    $("inst").checked = inst;
+    $("otraBan").innerHTML = "<b>Placa " + (GRUPO.length + 1) + "</b> · Ya llevas " + GRUPO.map(g=>"#"+g.id).join(", ") +
+      ". Tus datos de entrega ya están llenos: solo escribe los datos del <b>nuevo vehículo</b>. Todo va en un solo envío.";
+    $("otraBan").style.display = "block";
+    $("done").style.display = "none"; $("f").style.display = "block";
+    document.dispatchEvent(new Event("change"));
+    window.scrollTo({top:0, behavior:"smooth"});
   });
 
   $("editBtn").addEventListener("click", () => { $("done").style.display = "none"; $("f").style.display = "block"; });
