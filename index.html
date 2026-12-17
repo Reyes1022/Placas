@@ -156,7 +156,8 @@
         <span class="help">Cuenta los puestos o sillines, incluido el del conductor.</span></label>
       <div class="chips">
         <input type="radio" name="plazas" id="p1" value="1" checked><label for="p1">Solo 1 persona</label>
-        <input type="radio" name="plazas" id="p2" value="2"><label for="p2">2 o más personas</label>
+        <input type="radio" name="plazas" id="p2" value="2"><label for="p2">2 personas</label>
+        <input type="radio" name="plazas" id="p3" value="3"><label for="p3">3 o más</label>
       </div>
 
       <div id="accWrap" class="hidden">
@@ -185,6 +186,15 @@
         </div>
       </div>
 
+      <div id="silWrap" class="hidden">
+        <label>¿Tiene asiento o sillín?
+          <span class="help">La norma solo acepta patinetas con asiento como VMP si tienen autoequilibrio.</span></label>
+        <div class="chips">
+          <input type="radio" name="sil" id="s1" value="No" checked><label for="s1">No, se va de pie</label>
+          <input type="radio" name="sil" id="s2" value="Si"><label for="s2">Sí, tiene asiento</label>
+        </div>
+      </div>
+
       <div class="row3">
         <div><label for="vmax">Vel. máx.</label><div class="unit"><input id="vmax" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="Ej. 25"><b>km/h</b></div></div>
         <div><label for="pot">Potencia</label><div class="unit"><input id="pot" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="Ej. 350"><b>W</b></div></div>
@@ -200,13 +210,14 @@
 
       <details class="norma">
         <summary>Ver categorías y clases según la norma</summary>
-        <p class="note">Anexo 80, Resolución 20263040030675 de 2026. La lámina es para los vehículos eléctricos exceptuados por el artículo 15 de la Ley 2486: los que pesan <b>60 kg o menos</b> (con batería) o que <b>no superan 40 km/h</b>.</p>
+        <p class="note">Anexo 80, Resolución 20263040030675 de 2026. La lámina es para los vehículos eléctricos exceptuados por el artículo 15 de la Ley 2486 (art. 5.16.6 de la resolución): los que pesan <b>60 kg o menos</b> con batería, sin importar la velocidad, o los más pesados que <b>no superan 40 km/h</b>.</p>
         <table>
           <tr><th>Clase</th><th>Velocidad</th><th>Condiciones</th></tr>
           <tr class="cat"><td colspan="3">VELMPU · movilidad personal urbana</td></tr>
           <tr><td><b>Monociclo</b></td><td>6 a 25 km/h</td><td>Una rueda, una plaza. Hasta 1000 W (2500 W con autoequilibrio)</td></tr>
           <tr><td><b>VMP (A)</b></td><td>6 a 25 km/h</td><td>Una plaza. Hasta 1000 W (2500 W con autoequilibrio)</td></tr>
           <tr><td><b>VMP (B)</b></td><td>25 a 40 km/h</td><td>Una plaza. Hasta 1000 W (2500 W con autoequilibrio)</td></tr>
+          <tr><td colspan="3"><span style="color:var(--yel)">VMP con asiento o sillín solo si tiene autoequilibrio. Si no, es L1e-B.</span></td></tr>
           <tr><td><b>Bicicleta eléctrica</b></td><td>ayuda hasta 25 km/h</td><td>Una plaza, pedales, sin acelerador. Hasta 1000 W</td></tr>
           <tr class="cat"><td colspan="3">L1e · vehículo de motor de dos ruedas ligero</td></tr>
           <tr><td><b>L1e-A <span>ciclo de motor</span></b></td><td>ayuda hasta 25 km/h</td><td>Pedaleo asistido. Hasta 1000 W</td></tr>
@@ -216,8 +227,10 @@
           <tr><td><b>L2e-U <span>mercancías</span></b></td><td>hasta 45 km/h</td><td>Plataforma de carga, 4000 W y menos de 270 kg</td></tr>
           <tr class="cat"><td colspan="3">Tricimóvil</td></tr>
           <tr><td><b>Con pedaleo asistido</b></td><td>ayuda hasta 25 km/h</td><td>Hasta 500 W, menos de 270 kg, máximo 3 personas</td></tr>
+          <tr class="cat"><td colspan="3">Otros vehículos no clasificados</td></tr>
+          <tr><td><b>N/A</b></td><td>—</td><td>Cualquier vehículo que no encaje en las clases anteriores (por ejemplo, 60 kg o menos pero más de 45 km/h)</td></tr>
         </table>
-        <p class="note"><b style="color:var(--txt)">No llevan esta lámina:</b> vehículos de más de 60 kg que superan 40 km/h, los de más de 45 km/h o 4000 W (van con matrícula y placa del RUNT) y los que no tienen motor. Si tienes dudas, escríbenos antes de pedir.</p>
+        <p class="note"><b style="color:var(--txt)">No llevan esta lámina:</b> los vehículos de más de 60 kg (con batería) que superan 40 km/h, que van con matrícula y placa del RUNT, y los que no tienen motor. Si tienes dudas, escríbenos antes de pedir.</p>
       </details>
     </section>
 
@@ -249,15 +262,19 @@
       </div>
       <label>¿Cómo la recibes?</label>
       <div class="chips">
-        <input type="radio" name="entrega" id="d1" value="Recoger en Bogotá" checked><label for="d1">Recojo en Bogotá</label>
-        <input type="radio" name="entrega" id="d2" value="Envío"><label for="d2">Envío a domicilio</label>
+        <input type="radio" name="entrega" id="d1" value="Domicilio en Bogotá" checked><label for="d1">🛵 Domicilio en Bogotá (+$8.000)</label>
+        <input type="radio" name="entrega" id="d2" value="Instalación en Ricaurte"><label for="d2">🔧 Instalada en Ricaurte (+$10.000)</label>
+        <input type="radio" name="entrega" id="d3" value="Envío fuera de Bogotá"><label for="d3">📦 Envío fuera de Bogotá</label>
       </div>
-      <div id="dirWrap" class="hidden">
-        <label for="dir">Dirección de envío</label>
+      <div id="dirWrap">
+        <label for="dir">Dirección de entrega</label>
         <input id="dir" type="text" placeholder="Ej. Calle 80 #20-15, apto 301">
-        <p class="note">El envío se cobra aparte según la ciudad. Te confirmamos el valor por WhatsApp.</p>
+        <p class="note" id="dirNote">Te la llevamos a tu casa o trabajo en Bogotá por $8.000. Si pides varias placas, el domicilio se cobra una sola vez.</p>
       </div>
-      <label class="check"><input type="checkbox" id="inst"> Quiero que me la instalen con remaches (+ $10.000, en Bogotá)</label>
+      <div id="ricWrap" class="hidden">
+        <p class="note" style="margin-top:6px">Te la instalamos con remaches en nuestro punto del barrio <b style="color:var(--txt)">Ricaurte</b>. Llevas tu vehículo y te avisamos por WhatsApp cuando esté lista.<br>
+        📍 <a href="https://maps.app.goo.gl/xU3JZbPnfEdYNgfF8" target="_blank" rel="noopener" style="color:var(--yel)">Ver ubicación en Google Maps</a></p>
+      </div>
       <label for="codigo">Código de referido (opcional)</label>
       <input id="codigo" type="text" autocapitalize="characters">
       <p class="note" id="codNote"></p>
@@ -306,7 +323,11 @@
   // URL de la aplicación web de Google Apps Script (termina en /exec)
   const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwvCB_nJGMFLG0p6KC89lYxlo4t6_gJCgK_Niou5ozgfU-Q-SWkE9A8AuzfUY_5zaY/exec";
   const USE_SHEET = /^https:\/\/script\.google\.com\//.test(SCRIPT_URL);
-  const PRICE = 35000, INSTALL = 10000;
+  const GRUPO = [];
+  const esDomi = () => val("entrega").startsWith("Domicilio");
+  const esEnvio = () => val("entrega").startsWith("Envío");
+  const conDir = () => esDomi() || esEnvio();
+  const PRICE = 35000, INSTALL = 10000, DOMI = 8000;
   // Códigos de promoción protegidos: no se guardan en texto. Para activar/desactivar,
   // cambia true/false según el número (#) de tu lista privada.
   const CODES = {
@@ -365,36 +386,49 @@
   // Clasificación según Anexo 80 (Res. 20263040030675) y exención del art. 15 de la Ley 2486
   function clase(){
     const t = val("tipo"), v = parseFloat($("vmax").value), p = parseFloat($("pot").value), w = parseFloat($("peso").value);
-    const acel = val("acel"), auto = val("auto") === "Si", una = val("plazas") !== "2";
+    const acel = val("acel"), auto = (t === "Monociclo" || t === "Patineta") && val("auto") === "Si", pl = parseInt(val("plazas") || "1", 10), una = pl === 1;
     if (!t || isNaN(v) || isNaN(p) || isNaN(w)) return {c:"", msg:"La categoría y la clase se calculan solas cuando completes estos datos."};
     if ((t === "Bicicleta" || t === "Triciclo") && !acel) return {c:"", msg:"Cuéntanos si tiene acelerador."};
     const R = m => ({c:"REVISAR", warn:true, msg:m});
+    // 1. ¿Lleva lámina? (art. 5.16.6 Res. 20263040030675 y art. 15 Ley 2486)
+    if (w > 60 && v > 40) return {c:"NO APLICA", warn:true, fuera:true, msg:"Pesa más de 60 kg y supera 40 km/h: no está exceptuado por el artículo 15 de la Ley 2486, así que no lleva esta lámina. Necesita matrícula, SOAT y licencia."};
     if (v < 6) return R("Menos de 6 km/h no está en las clases de la norma. Revisa el dato o escríbenos.");
-    if (v > 45 || p > 4000) return R("Más de 45 km/h o más de 4000 W: no es micromovilidad. Necesita matrícula y placa del RUNT, no esta lámina.");
-    if (!(w <= 60 || v <= 40)) return R("Pesa más de 60 kg y supera 40 km/h: no está exceptuado por el artículo 15 de la Ley 2486. Necesita matrícula, no esta lámina.");
     const VEL = "VELMPU", L1 = "L1e", L2 = "L2e";
+    const OTROS = m => ({c:"N/A", cat:"OTROS NO CLASIF.", plate:"N/A", msg:"Otros vehículos no clasificados (Anexo 80): " + m});
+    const sillin = t === "Moto" || t === "Bicicleta" || (t === "Patineta" && val("sil") === "Si");
+    // 2. Triciclos
     if (t === "Triciclo") {
-      if (acel === "No" && p <= 500 && v <= 25 && w < 270) return {c:"TRICIMÓVIL", cat:"TRICIMÓVIL", plate:"TRICIMÓVIL", msg:"Tricimóvil con pedaleo asistido: hasta 500 W, la ayuda se corta a los 25 km/h."};
-      if (w < 270) return val("uso") === "Carga"
+      if (acel === "No" && p <= 500 && v <= 25 && w < 270) return {c:"TRICIMÓVIL", cat:"TRICIMÓVIL", plate:"TRICIMÓVIL", msg:"Tricimóvil con pedaleo asistido: hasta 500 W, la ayuda se corta a los 25 km/h, máximo 3 personas."};
+      if (v <= 45 && p <= 4000 && w < 270 && pl <= 2) return val("uso") === "Carga"
         ? {c:"L2e-U", cat:L2, plate:"L2e-U", msg:"Ciclomotor de tres ruedas para mercancías (L2e-U): hasta 45 km/h y 4000 W."}
         : {c:"L2e-P", cat:L2, plate:"L2e-P", msg:"Ciclomotor de tres ruedas para pasajeros (L2e-P): hasta 45 km/h, 4000 W y 2 plazas."};
-      return R("Un triciclo de 270 kg o más no está en las clases de la norma. Escríbenos.");
+      return OTROS(pl > 2 ? "un triciclo con motor de más de 2 plazas no es L2e." : (w >= 270 ? "pesa 270 kg o más." : "supera 45 km/h o 4000 W."));
     }
     const potMax = auto ? 2500 : 1000;
+    // 3. Monociclo
     if (t === "Monociclo") {
       if (v <= 25 && p <= potMax) return {c:"MONOCICLO", cat:VEL, plate:"MONOCICLO", msg:"VELMPU, monociclo de propulsión eléctrica: de 6 a 25 km/h."};
-      return R("Un monociclo eléctrico debe estar entre 6 y 25 km/h y hasta " + potMax + " W. Revisa el dato o escríbenos.");
+      return OTROS("un monociclo eléctrico de más de 25 km/h o más de " + potMax + " W no entra en VELMPU.");
     }
+    // 4. Bicicleta de pedaleo asistido
     if (t === "Bicicleta" && acel === "No" && v <= 25 && p <= 1000) {
       if (una) return {c:"BICICLETA ELÉCTRICA", cat:VEL, plate:"BICI ELÉC.", msg:"VELMPU, bicicleta eléctrica: una plaza, sin acelerador, la ayuda se corta a los 25 km/h."};
-      return {c:"L1e-A", cat:L1, plate:"L1e-A", msg:"Ciclo de motor (L1e-A): pedaleo asistido hasta 25 km/h y 1000 W. Al tener 2 plazas no es VELMPU."};
+      return {c:"L1e-A", cat:L1, plate:"L1e-A", msg:"Ciclo de motor (L1e-A): pedaleo asistido hasta 25 km/h y 1000 W. Al tener más de 1 plaza no es VELMPU."};
     }
-    if (una && v <= 40 && p <= potMax) {
+    // 5. VMP: una plaza, sin sillín (o con autoequilibrio), hasta 40 km/h
+    if (una && (!sillin || auto) && v <= 40 && p <= potMax) {
       if (v <= 25) return {c:"VMP (A)", cat:VEL, plate:"VMP (A)", msg:"VELMPU, vehículo de movilidad personal (A): de 6 a 25 km/h."};
       return {c:"VMP (B)", cat:VEL, plate:"VMP (B)", msg:"VELMPU, vehículo de movilidad personal (B): más de 25 y hasta 40 km/h."};
     }
-    return {c:"L1e-B", cat:L1, plate:"L1e-B", msg:"Ciclomotor de dos ruedas (L1e-B): hasta 45 km/h y 4000 W. No es VELMPU por " + (!una ? "tener 2 plazas" : (v > 40 ? "superar 40 km/h" : "superar " + potMax + " W")) + "."};
+    // 6. L1e-B
+    if (v <= 45 && p <= 4000) {
+      const por = !una ? "tener más de 1 plaza" : (sillin && !auto) ? "tener asiento o sillín sin autoequilibrio" : v > 40 ? "superar 40 km/h" : "superar " + potMax + " W";
+      return {c:"L1e-B", cat:L1, plate:"L1e-B", msg:"Ciclomotor de dos ruedas (L1e-B): hasta 45 km/h y 4000 W. No es VELMPU por " + por + "."};
+    }
+    // 7. Todo lo demás (máx. 60 kg, pero más de 45 km/h o 4000 W)
+    return OTROS("supera 45 km/h o 4000 W, pero al pesar 60 kg o menos sí lleva la lámina.");
   }
+
 
   const irA = el => { const pw = document.querySelector(".plate-wrap"), off = pw ? pw.offsetHeight : 0;
     window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - off + 6), behavior:"smooth"}); };
@@ -431,7 +465,12 @@
     $("accWrap").classList.toggle("hidden", !(t === "Bicicleta" || t === "Triciclo"));
     $("usoWrap").classList.toggle("hidden", t !== "Triciclo");
     $("autoWrap").classList.toggle("hidden", !(t === "Monociclo" || t === "Patineta"));
-    $("dirWrap").classList.toggle("hidden", val("entrega") !== "Envío");
+    $("silWrap").classList.toggle("hidden", t !== "Patineta");
+    $("dirWrap").classList.toggle("hidden", !conDir());
+    $("ricWrap").classList.toggle("hidden", conDir());
+    $("dirNote").textContent = esEnvio()
+      ? "Enviamos a cualquier ciudad de Colombia. El valor del envío depende de la ciudad: te lo confirmamos por WhatsApp antes de pagar. Escribe también la ciudad arriba."
+      : "Te la llevamos a tu casa o trabajo en Bogotá por $8.000. Si pides varias placas, el domicilio se cobra una sola vez.";
 
     const cl = clase();
     const box = $("claseBox");
@@ -489,15 +528,17 @@
       else { cn.classList.add("warn"); ci.classList.add("bad"); cn.textContent = "✗ El código " + code + " no existe. Revisa cómo lo escribiste o déjalo vacío. Se cobra el precio normal de " + money(PRICE) + "."; }
     }
     const base = ref ? promo[0] : PRICE;
-    const inst = $("inst").checked ? INSTALL : 0;
+    const inst = conDir() ? 0 : INSTALL;
+    const domi = esDomi() && !GRUPO.length ? DOMI : 0;
     let html = "<div><span>Placa</span><span>" + money(PRICE) + "</span></div>";
     if (ref) html += "<div style=\"color:var(--grn)\"><span>Descuento código " + promo[1] + "</span><span>−" + money(PRICE - base) + "</span></div>";
-    if (inst) html += "<div><span>Instalación</span><span>" + money(inst) + "</span></div>";
-    if (val("entrega") === "Envío") html += "<div><span>Envío</span><span>Se confirma</span></div>";
+    if (inst) html += "<div><span>Instalación en Ricaurte</span><span>" + money(inst) + "</span></div>";
+    if (esDomi()) html += "<div><span>Domicilio en Bogotá</span><span>" + (domi ? money(domi) : "Incluido") + "</span></div>";
+    if (esEnvio()) html += "<div><span>Envío fuera de Bogotá</span><span>Se confirma</span></div>";
     $("lines").innerHTML = html;
-    $("total").textContent = money(base + inst) + (val("entrega") === "Envío" ? " + envío" : "");
-    $("total").style.fontSize = val("entrega") === "Envío" ? "30px" : "";
-    return {cl, ref, base, inst, code: ref ? code : ""};
+    $("total").textContent = money(base + inst + domi) + (esEnvio() ? " + envío" : "");
+    $("total").style.fontSize = esEnvio() ? "30px" : "";
+    return {cl, ref, base, inst, domi, code: ref ? code : ""};
   }
 
   function validate(){
@@ -507,6 +548,7 @@
     const v = $("vmax").value, p = $("pot").value, w = $("peso").value;
     mark("vmax",!v); mark("pot",!p); mark("peso",!w);
     if (!v) e.push("Falta la velocidad máxima."); if (!p) e.push("Falta la potencia."); if (!w) e.push("Falta el peso.");
+    if (v && p && w && clase().fuera) e.push("Con más de 60 kg y más de 40 km/h el vehículo no lleva esta lámina según la norma. Revisa el peso y la velocidad o escríbenos.");
     mark("marca",!clean($("marca").value)); if (!clean($("marca").value)) e.push("Falta la marca.");
     mark("modelo",!clean($("modelo").value)); if (!clean($("modelo").value)) e.push("Falta el modelo.");
     mark("anio",!$("anio").value); if (!$("anio").value) e.push("Elige el año de fabricación.");
@@ -519,7 +561,7 @@
     const cel = $("cel").value.replace(/\D/g,"");
     mark("cel", !/^3\d{9}$/.test(cel)); if (!/^3\d{9}$/.test(cel)) e.push("El celular debe tener 10 dígitos y empezar por 3.");
     mark("ciudad",!clean($("ciudad").value)); if (!clean($("ciudad").value)) e.push("Escribe tu ciudad.");
-    if (val("entrega") === "Envío") { mark("dir",!clean($("dir").value)); if (!clean($("dir").value)) e.push("Escribe la dirección de envío."); }
+    if (conDir()) { mark("dir",!clean($("dir").value)); if (!clean($("dir").value)) e.push("Escribe la dirección de entrega."); }
     return e;
   }
 
@@ -542,10 +584,9 @@
       "*Cliente:* " + clean($("nombre").value),
       "*Celular:* " + $("cel").value.replace(/\D/g,""),
       "*Ciudad:* " + clean($("ciudad").value),
-      "*Entrega:* " + val("entrega") + (val("entrega")==="Envío" ? " — " + clean($("dir").value) : ""),
-      "*Instalación:* " + ($("inst").checked ? "Sí" : "No"),
+      "*Entrega:* " + val("entrega") + (conDir() ? " — " + clean($("dir").value) : ""),
       st.code ? "*Código:* " + st.code + " (descuento " + money(PRICE - st.base) + ")" : "",
-      "*Total:* " + money(st.base + st.inst) + (val("entrega")==="Envío" ? " + envío" : ""),
+      "*Total:* " + money(st.base + st.inst + st.domi) + (esEnvio() ? " + envío" : ""),
       "",
       "CSV: " + csv,
       "",
@@ -591,8 +632,8 @@
     const cl = st.cl;
     return {
       nombre: clean($("nombre").value), celular: $("cel").value.replace(/\D/g,""), ciudad: clean($("ciudad").value),
-      entrega: val("entrega") + (GRUPO.length ? " (junto con #" + GRUPO.map(g=>g.id).join(", #") + ")" : ""), direccion: val("entrega")==="Envío" ? clean($("dir").value) : "",
-      instalacion: $("inst").checked, codigo: st.code || "",
+      entrega: val("entrega") + (GRUPO.length ? " (junto con #" + GRUPO.map(g=>g.id).join(", #") + ")" : ""), direccion: conDir() ? clean($("dir").value) : "",
+      instalacion: !conDir(), domicilio: st.domi, codigo: st.code || "",
       tipo: val("tipo"), plazas: val("plazas")==="2" ? "2 o más" : "1",
       acelerador: $("accWrap").classList.contains("hidden") ? "" : val("acel"),
       uso: $("usoWrap").classList.contains("hidden") ? "" : val("uso"),
@@ -611,9 +652,9 @@
       const txt = await r.text();
       let j; try { j = JSON.parse(txt); } catch(_) { throw new Error("Respuesta no válida (" + r.status + "): " + txt.replace(/<[^>]+>/g," ").replace(/\s+/g," ").slice(0,160)); }
       if (!j.ok) throw new Error(j.error || "error");
-      const tPag = lastSt.base + lastSt.inst;   // total que el cliente vio en la página
+      const tPag = lastSt.base + lastSt.inst + lastSt.domi;   // total que el cliente vio en la página
       GRUPO.push({id: j.id, total: tPag, cod: lastSt.code || "", veh: (clean($("marca").value) + " " + clean($("modelo").value)).trim()});
-      const env = val("entrega")==="Envío" ? " + envío" : "";
+      const env = esEnvio() ? " + envío" : "";
       const suma = GRUPO.reduce((a,g)=>a+g.total,0), ids = GRUPO.map(g=>"#"+g.id);
       $("okId").textContent = "#" + j.id;
       $("okTotal").textContent = money(tPag) + env;
@@ -637,15 +678,13 @@
   });
 
   // ===== Varias placas con los mismos datos de entrega =====
-  const GRUPO = [];
   $("otraBtn").addEventListener("click", () => {
     const keep = {};
     ["nombre","cel","ciudad","dir","codigo"].forEach(k => keep[k] = $(k).value);
-    const ent = val("entrega"), inst = $("inst").checked;
+    const ent = val("entrega");
     $("f").reset();
     Object.keys(keep).forEach(k => $(k).value = keep[k]);
     document.querySelectorAll('input[name="entrega"]').forEach(r => r.checked = (r.value === ent));
-    $("inst").checked = inst;
     $("otraBan").innerHTML = "<b>Placa " + (GRUPO.length + 1) + "</b> · Ya llevas " + GRUPO.map(g=>"#"+g.id).join(", ") +
       ". Tus datos de entrega ya están llenos: solo escribe los datos del <b>nuevo vehículo</b>. Todo va en un solo envío.";
     $("otraBan").style.display = "block";
